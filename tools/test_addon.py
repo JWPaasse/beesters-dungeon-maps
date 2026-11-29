@@ -864,6 +864,22 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         C_QuestLog.GetLogIndexForQuestID = realLogIndex
         check("Tier 0.5 set quests are hidden unless in your log", hiddenOk)
         check("a Tier 0.5 set quest in your log is listed", shownOk)
+        -- Blackmaw Hold: quests that want Neutral with Timbermaw Hold say so while you're below it.
+        local realUnitLevel, realFaction, realRepData = UnitLevel, GetFactionInfoByID, C_Reputation
+        UnitLevel = function() return 60 end
+        C_Reputation = nil
+        GetFactionInfoByID = function(id) return "Timbermaw Hold", "", 3, -3000, 0, -1000 end
+        local function twinBears()
+            for _, g in pairs(ns.ClassifyDungeonQuests("blackmaw")) do
+                for _, e in ipairs(g) do if e.id == 92066 then return e end end
+            end
+        end
+        local low = twinBears()
+        check("a quest that needs Timbermaw reputation says so while you're below it", low and low.lowRep == "Neutral with Timbermaw Hold")
+        GetFactionInfoByID = function(id) return "Timbermaw Hold", "", 4, 0, 3000, 500 end
+        local ok = twinBears()
+        check("with enough reputation it can be taken", ok and ok.lowRep == nil)
+        UnitLevel, GetFactionInfoByID, C_Reputation = realUnitLevel, realFaction, realRepData
         -- Item tooltips name the boss and dungeon an item drops from.
         local tara = ns.BossLoot[11520] or {}
         local dropText

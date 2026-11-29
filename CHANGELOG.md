@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Quests that need reputation to pick up say so: "Requires Neutral with Timbermaw Hold", in red while you're below it, and they no longer show as ready to pick up. Blackmaw Reclamation and The Twin Bears (Blackmaw Hold) need Neutral with Timbermaw Hold.
+- Blackmaw Hold has its full quest list: Claws That Rend, Tusks that Gore, A Lost Memento and Feeding Time! were added, among others.
+
 ## 1.8.1
 
 - The quest tracker text size option now really changes the text size.

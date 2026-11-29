@@ -30,7 +30,7 @@ local tab = "dungeon"
 local function Q(id) return ns.Quests and ns.Quests[id] end
 local F = { NAME = 1, LEVEL = 2, REQ = 3, FACTION = 4, TEXT = 5, START_NPC = 6, START_OBJ = 7, START_ITEM = 8,
     END_NPC = 9, END_OBJ = 10, PRE_ANY = 11, PRE_ALL = 12, ITEMS = 13, REWARDS = 14, CLASSES = 15, REPEATABLE = 16,
-    KILLS = 18 }
+    KILLS = 18, REP = 20 }
 
 local function IsDone(id)
     return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(id) or false
@@ -71,6 +71,30 @@ local function PrereqsDone(q)
         if IsDone(id) then return true end
     end
     return false
+end
+
+-- Reputation the quest giver wants first: { factionID, points from Neutral } (3000 Friendly,
+-- 9000 Honored ...). Returns met (true/false/nil when unknown) and "Neutral with Timbermaw Hold".
+local STANDINGS = { { -42000, 1 }, { -6000, 2 }, { -3000, 3 }, { 0, 4 }, { 3000, 5 }, { 9000, 6 }, { 21000, 7 }, { 42000, 8 } }
+local function RepNeeded(q)
+    local rep = q and q[F.REP]
+    if type(rep) ~= "table" or not rep[1] then return nil end
+    local factionID, value = rep[1], rep[2] or 0
+    local standing = 4
+    for _, s in ipairs(STANDINGS) do if value >= s[1] then standing = s[2] end end
+    local label = _G["FACTION_STANDING_LABEL" .. standing] or "Neutral"
+    local name, earned
+    if C_Reputation and C_Reputation.GetFactionDataByID then
+        local data = C_Reputation.GetFactionDataByID(factionID)
+        if data then name, earned = data.name, data.currentStanding end
+    end
+    if not name and GetFactionInfoByID then
+        local n, _, _, _, _, barValue = GetFactionInfoByID(factionID)
+        name, earned = n, barValue
+    end
+    local met = nil
+    if earned then met = earned >= value end
+    return met, ("%s with %s"):format(label, name or ("faction " .. factionID))
 end
 
 -- Starts inside the dungeon: started by an item, or by someone/something with no outdoor spot.
@@ -186,6 +210,8 @@ local function Classify(key)
                 local current = Q(steps[entry.step or 1]) or q
                 entry.canTake = PrereqsDone(current) and not InLog(steps[entry.step or 1])
                 entry.tooLow = (current[F.REQ] or 0) > UnitLevel("player")
+                local repMet, repText = RepNeeded(current)
+                if repText and repMet == false then entry.lowRep = repText end
                 -- A chain you've started counts as one of your dungeon quests. One you haven't,
                 -- whose first step starts inside (an item that drops there), starts inside.
                 local first = Q(steps[1])
@@ -790,7 +816,7 @@ local function AddQuestRow(y, entry, kind)
         t.POI:Show()
     elseif kind == "available" or kind == "inside" then
         local started = entry.steps and #entry.steps > 1 and entry.started
-        if started or (entry.canTake and not entry.tooLow) or kind == "inside" then
+        if started or (entry.canTake and not entry.tooLow and not entry.lowRep) or kind == "inside" then
             t.Bang:SetAtlas("UI-QuestPoi-QuestNumber")
             t.Bang:Show()
             if started then
@@ -867,6 +893,9 @@ local function AddQuestRow(y, entry, kind)
     if kind == "available" and entry.tooLow then
         local current = Q(entry.steps and entry.steps[entry.step] or entry.id) or q
         y = AddObjective(y, ("Requires level %d"):format(current[F.REQ] or 0), 1, 0.25, 0.25)
+    end
+    if kind == "available" and entry.lowRep then
+        y = AddObjective(y, "Requires " .. entry.lowRep, 1, 0.25, 0.25)
     end
     y = y + 6 -- room for the round icon, as in the quest log
     t:SetHeight(y - rowTop)
@@ -1227,6 +1256,12 @@ function ShowDetail(id, entry, stepOverride)
         table.insert(info, ("|cffb00000Requires level %d|r"):format(step[F.REQ]))
     elseif step[F.REQ] then
         table.insert(info, ("requires level %d"):format(step[F.REQ]))
+    end
+    if not inLog and not IsDone(stepID) then
+        local repMet, repText = RepNeeded(step)
+        if repText then
+            table.insert(info, repMet == false and ("|cffb00000Requires %s|r"):format(repText) or ("requires %s"):format(repText))
+        end
     end
     local line = table.concat(info, " · ")
     if stepID ~= id and entry and entry.steps then

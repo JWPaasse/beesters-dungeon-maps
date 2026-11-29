@@ -25,6 +25,7 @@ from build_data import lua_str, parse_area_to_uimap, parse_dungeons  # noqa: E40
 # QuestieDB quest field numbers (see data/Forever/foreverQuestDB.lua, questKeys)
 Q_NAME, Q_STARTED_BY, Q_FINISHED_BY, Q_REQ_LEVEL, Q_LEVEL, Q_RACES, Q_CLASSES = 1, 2, 3, 4, 5, 6, 7
 Q_OBJ_TEXT, Q_OBJECTIVES, Q_SOURCE_ITEM, Q_PRE_GROUP, Q_PRE_SINGLE = 8, 10, 11, 12, 13
+Q_REQ_MIN_REP = 19
 Q_ZONE, Q_REQ_SOURCE_ITEMS, Q_NEXT_IN_CHAIN, Q_SPECIAL_FLAGS, Q_BREADCRUMB_FOR = 17, 21, 22, 24, 27
 N_NAME, N_MIN_LEVEL, N_MAX_LEVEL, N_RANK, N_SPAWNS, N_ZONE, N_SUBNAME = 1, 4, 5, 6, 7, 9, 14
 O_NAME, O_SPAWNS = 1, 4
@@ -287,6 +288,8 @@ def main():
             continue
         if fix.get("pre") and not ids(to_py(entity[Q_PRE_SINGLE])) and not ids(to_py(entity[Q_PRE_GROUP])):
             entity[Q_PRE_SINGLE] = lua.table(*fix["pre"])
+        if fix.get("rep") and not entity[Q_REQ_MIN_REP]:
+            entity[Q_REQ_MIN_REP] = lua.table(*fix["rep"])
         if fix.get("faction") and not entity[Q_RACES]:
             entity[Q_RACES] = 4294967373 if fix["faction"] == "A" else 8589934770
     npcs_lua = lua.eval("DB.Npc.entities")
@@ -449,6 +452,7 @@ def main():
             # Items the quest may have you use: the one the quest giver hands you, other items it
             # needs, and its objective items. The tracker shows one when it's in your bags and
             # can be used (the game says which; most objective items can't).
+            "rep": field(q, Q_REQ_MIN_REP) or None,
             "use": list(dict.fromkeys(one_or_ids(field(q, Q_SOURCE_ITEM)) + one_or_ids(field(q, Q_REQ_SOURCE_ITEMS)) + obj_items)),
         }
 
@@ -508,7 +512,7 @@ def main():
     out += ["}", "",
             "-- [questID] = { name, level, requiredLevel, faction ('H'/'A'/nil), objective text,",
             "--   startNpc, startObject, startItem, endNpc, endObject, preAny, preAll, objectiveItems, rewards,",
-            "--   classes, repeatable, followUpOf, objectiveCreatures, useItems }",
+            "--   classes, repeatable, followUpOf, objectiveCreatures, useItems, minReputation {factionID, value} }",
             "ns.Quests = {"]
     for qid, r in quest_rows.items():
         parts = [
@@ -523,6 +527,7 @@ def main():
             lua_list(r["followUp"]) if r["followUp"] else "nil",
             lua_list(r["kills"]),
             lua_list(r["use"]) if r["use"] else "nil",
+            lua_list(r["rep"]) if r["rep"] else "nil",
         ]
         out.append(f"    [{qid}] = {{{','.join(parts)}}},")
     out += ["}", "", "-- [npcID] = { name, title, minLevel, maxLevel, rank, {uiMapID, x, y} }", "ns.NPCs = {"]
