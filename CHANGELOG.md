@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.9.0
 
 - Opening the map in a fight no longer shows just the brown background. The game doesn't let addons bring its own map picture back during a fight, so once the dungeon map is up it stays up until the fight is over.
 - `/bdm mapdebug` shows what the dungeon map did lately (opened, closed and why), to help track down map problems.
