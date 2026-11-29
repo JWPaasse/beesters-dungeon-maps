@@ -75,6 +75,8 @@ function ns:InitSlashCommands()
         message = (message or ""):lower():match("^%s*(.-)%s*$")
         if message == "status" then
             PrintStatus()
+        elseif message == "mapdebug" then
+            if ns.PrintMapDebug then ns:PrintMapDebug() end
         elseif message == "list" then
             ns:ToggleDungeonList(ns.MinimapButton)
         elseif message == "tracker reset" then

@@ -1287,6 +1287,24 @@ end
 
 -- In combat the game won't let us hide its map picture (its pins are protected), so ours
 -- would open underneath it. Then ours goes up one layer, over the game's, until combat ends.
+-- A short log of what the dungeon map did (opened, closed and why, the game's picture shown or
+-- hidden), for /bdm mapdebug: so a problem in combat can be traced afterwards.
+local mapLog = {}
+local function Note(text)
+    local combat = InCombatLockdown() and " [combat]" or ""
+    table.insert(mapLog, ("%.1f %s%s"):format(GetTime and GetTime() or 0, text, combat))
+    if #mapLog > 30 then table.remove(mapLog, 1) end
+end
+function ns:PrintMapDebug()
+    ns:Print("Dungeon map log (newest last):")
+    for _, line in ipairs(mapLog) do DEFAULT_CHAT_FRAME:AddMessage("  " .. line) end
+    local child = WorldMapFrame.ScrollContainer and WorldMapFrame.ScrollContainer.Child
+    DEFAULT_CHAT_FRAME:AddMessage(("  now: map %s, dungeon map %s (%s, level %s), game picture %s, map layer %s"):format(
+        WorldMapFrame:IsShown() and "open" or "closed", ns:IsDungeonMapOpen() and "shown" or "hidden",
+        view and view:GetFrameStrata() or "-", view and view:GetFrameLevel() or "-",
+        child and (child:IsShown() and "shown" or "hidden") or "-", WorldMapFrame:GetFrameStrata()))
+end
+
 local STRATA = { "BACKGROUND", "LOW", "MEDIUM", "HIGH", "DIALOG", "FULLSCREEN", "FULLSCREEN_DIALOG" }
 local canvasRetry
 
@@ -1325,6 +1343,7 @@ ns.SettleDungeonCanvas = SettleCanvas
 local function SetCanvasShown(shown)
     local child = WorldMapFrame.ScrollContainer and WorldMapFrame.ScrollContainer.Child
     if not child then return end
+    Note(shown and "game picture back" or "game picture away")
     if InCombatLockdown() then
         -- Hands off the game's map; cover it instead, and sort it out after combat.
         LiftView(not shown)
@@ -1417,6 +1436,7 @@ function ns:OpenDungeonMap(key, floor)
         if inside and ManualFloor(key, RunFloor(key)) then here = nil end
         current.floor = floor or here or (inside and RunFloor(key)) or DefaultFloor(key) -- before Show: its layout reads it
         current.zoneMapID = WorldMapFrame:GetMapID()
+        Note(("open %s level %s on map %s"):format(key, tostring(current.floor), tostring(current.zoneMapID)))
         SetCanvasShown(false)
         view:Show()
         ShowFloor(current.floor)
@@ -1425,8 +1445,17 @@ function ns:OpenDungeonMap(key, floor)
     end)
 end
 
-function ns:CloseDungeonMap(refreshNavBar)
+function ns:CloseDungeonMap(refreshNavBar, why)
     if not ns:IsDungeonMapOpen() then return end
+    -- In combat the game's own picture can't be brought back once it's away. Closing ours then
+    -- would leave nothing but the brown background, so ours stays until the fight is over.
+    local child = WorldMapFrame.ScrollContainer and WorldMapFrame.ScrollContainer.Child
+    if InCombatLockdown() and WorldMapFrame:IsShown() and child and not child:IsShown() then
+        Note("kept open" .. (why and (" (" .. why .. ")") or "") .. ": the game's picture can't come back in combat")
+        return
+    end
+    Note("close" .. (why and (" (" .. why .. ")") or ""))
+    ns.lastDungeonKey = current.key
     ns:ShowQuestTargets(nil)
     view:Hide()
     if lootPanel then lootPanel:Hide() end
@@ -1598,7 +1627,7 @@ function ns:InitDungeonMap()
         if p and p.mapID and WorldMapFrame:GetMapID() == p.mapID then
             FinishPending(p)
         elseif not p then
-            ns:CloseDungeonMap(false)
+            ns:CloseDungeonMap(false, "the map changed to " .. tostring(WorldMapFrame:GetMapID()))
         end
     end)
     local navBar = WorldMapFrame.NavBar
@@ -1606,15 +1635,21 @@ function ns:InitDungeonMap()
         if navBar.Refresh then hooksecurefunc(navBar, "Refresh", DecorateNavBar) end
         -- Clicking a crumb for the map we're already on doesn't change the map; still close.
         if navBar.GoToMap then
-            hooksecurefunc(navBar, "GoToMap", function() ns:CloseDungeonMap(true) end)
+            hooksecurefunc(navBar, "GoToMap", function() ns:CloseDungeonMap(true, "top bar clicked") end)
         end
     end
 
     -- Inside a dungeon the game has no map, so open ours when the map opens.
     WorldMapFrame:HookScript("OnShow", function()
+        Note("map opened, on map " .. tostring(WorldMapFrame:GetMapID()))
         SettleCanvas()
-        if not ns.db.autoOpenInside then return end
+        -- Reopened in a fight after the dungeon map was closed in it: the game's picture is still
+        -- away and can't come back yet, so show the last dungeon map rather than an empty one.
+        local child = WorldMapFrame.ScrollContainer and WorldMapFrame.ScrollContainer.Child
+        local stuck = InCombatLockdown() and child and not child:IsShown()
+        if not ns.db.autoOpenInside and not stuck then return end
         local key = CurrentInstanceKey()
+        if stuck and not (key and ns.db.autoOpenInside) then key = ns.lastDungeonKey end
         if key and ns.DungeonMaps[key] then
             C_Timer.After(0, function()
                 if WorldMapFrame:IsShown() and not ns:IsDungeonMapOpen() and not pendingMap then
@@ -1662,7 +1697,7 @@ function ns:InitDungeonMap()
         if ns:IsDungeonMapOpen() and current.key == key and current.floor ~= floor then ShowFloor(floor) end
     end)
     WorldMapFrame:HookScript("OnHide", function()
-        ns:CloseDungeonMap(false)
+        ns:CloseDungeonMap(false, "map closed")
         if ns.ClearQuestMarker then ns:ClearQuestMarker() end
     end)
     ns.dungeonMapActive = true

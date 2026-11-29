@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Opening the map in a fight no longer shows just the brown background. The game doesn't let addons bring its own map picture back during a fight, so once the dungeon map is up it stays up until the fight is over.
+- `/bdm mapdebug` shows what the dungeon map did lately (opened, closed and why), to help track down map problems.
 - Blackmaw Hold: all seven bosses are on the map now, each on its own level.
 - Alcaz Prison's Maximum Security area and Blackmaw Hold's Defiled Peak open the right level of their map.
 - The dungeon quest tracker grows downwards from its header, like the game's own tracker. After you'd moved it, it grew from its middle, both up and down.

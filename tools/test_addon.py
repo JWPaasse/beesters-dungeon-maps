@@ -456,12 +456,15 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         inCombat = false
         ns.SettleDungeonCanvas()
         check("after combat the dungeon map shows, not an empty map", ns:IsDungeonMapOpen() and not child:IsShown() and strata == "HIGH")
-        -- Closed during a fight: after it, the game's own map is back.
+        -- A map change in a fight while the game's picture is away: ours stays (closing it would
+        -- leave only the brown background); after the fight it closes normally.
         inCombat = true
-        ns:CloseDungeonMap(true)
+        ns:CloseDungeonMap(true, "test")
+        check("in combat the dungeon map stays when the game's picture can't come back", ns:IsDungeonMapOpen())
         inCombat = false
+        ns:CloseDungeonMap(true)
         ns.SettleDungeonCanvas()
-        check("a dungeon map closed in combat leaves the game's map after the fight", child:IsShown())
+        check("after the fight it closes and the game's map is back", not ns:IsDungeonMapOpen() and child:IsShown())
         view.SetFrameStrata = setStrata
         inCombat = false
         ns:OpenDungeonMap("wc")
