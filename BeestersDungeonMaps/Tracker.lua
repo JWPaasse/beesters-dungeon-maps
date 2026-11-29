@@ -196,12 +196,24 @@ local function StartDrag()
     -- The item buttons follow while you drag (not in a fight; they catch up after it).
     tracker:SetScript("OnUpdate", function() if not InCombatLockdown() then PlaceItemButtons() end end)
 end
+-- The tracker hangs from its top edge, so it grows downwards from the header like the game's
+-- tracker. (After a drag the game anchors a frame by whatever point is nearest, often its
+-- centre, which made it grow both ways.)
+local function AnchorByTop()
+    local left, top = tracker:GetLeft(), tracker:GetTop()
+    if not (left and top) then return false end
+    local scale = tracker:GetEffectiveScale() / UIParent:GetEffectiveScale()
+    tracker:ClearAllPoints()
+    tracker:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left * scale, top * scale)
+    ns.db.dungeonTrackerPos = { "TOPLEFT", "BOTTOMLEFT", left * scale, top * scale }
+    return true
+end
+
 local function StopDrag()
     tracker:StopMovingOrSizing()
     tracker:SetScript("OnUpdate", nil)
+    AnchorByTop()
     PlaceItemButtons()
-    local point, _, relPoint, x, y = tracker:GetPoint(1)
-    ns.db.dungeonTrackerPos = { point, relPoint, x, y }
 end
 local function Draggable(frame)
     frame:EnableMouse(true)
@@ -265,6 +277,9 @@ function ns:UpdateDungeonTracker()
         return
     end
     tracker:Show()
+    -- A position saved by an older version may hang from the centre: hang it from the top.
+    local point = tracker:GetPoint(1)
+    if point ~= "TOPLEFT" and point ~= "TOPRIGHT" and point ~= "TOP" then AnchorByTop() end
     tracker.Header.Text:SetText(ns.Instances[key] and ns.Instances[key].name or (QUESTS_LABEL or "Quests"))
     tracker.Content:SetShown(not ns.db.dungeonTrackerCollapsed)
     tracker.Header.Toggle:SetText(ns.db.dungeonTrackerCollapsed and "+" or "-")
