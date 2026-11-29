@@ -7,7 +7,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 |---|---|---|---|---|---|
 | Alcaz Prison | 5/5 | 0/5 | 0 | 19 | 15 |
 | Blackfathom Deeps | 6/6 | 0/6 | 0 | 35 | 3 |
-| Blackmaw Hold | 0/7 | 0/7 | 0 | 27 | 21 |
+| Blackmaw Hold | 7/7 | 0/7 | 0 | 27 | 21 |
 | Blackrock Depths | 18/18 | 0/18 | 1 | 82 | 1 |
 | Blackrock Spire | 19/21 | 0/21 | 0 | 123 | 1 |
 | City of Dalaran | 8/8 | 0/8 | 0 | 24 | 24 |
@@ -35,7 +35,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | The Stockade | 5/6 | 0/6 | 0 | 23 | 15 |
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 212/243 | 0/243 | 7 | 1256 | 247 |
+| **All** | 219/243 | 0/243 | 7 | 1256 | 247 |
 
 ## Alcaz Prison
 
@@ -62,13 +62,13 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Withermaw | **no** | — |  | 0 (+4 unknown) | 3 |
-| Impaan the Imprisoner | **no** | — |  | 0 (+3 unknown) | 3 |
-| Elder Shaman Bloodmane | **no** | — |  | 0 (+5 unknown) | 3 |
-| Bonesnout the Unbroken | **no** | — |  | 0 (+4 unknown) | 3 |
-| Varrox Bleakhoof | **no** | — |  | 0 (+5 unknown) | 3 |
-| Blackmaw Behemoth | **no** | — |  | 0 (+3 unknown) | 3 |
-| Unbound Spirit | **no** | — |  | 0 (+3 unknown) | 3 |
+| Withermaw | yes | placed in game |  | 0 (+4 unknown) | 3 |
+| Impaan the Imprisoner | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Elder Shaman Bloodmane | yes | placed in game |  | 0 (+5 unknown) | 3 |
+| Bonesnout the Unbroken | yes | placed in game |  | 0 (+4 unknown) | 3 |
+| Varrox Bleakhoof | yes | placed in game |  | 0 (+5 unknown) | 3 |
+| Blackmaw Behemoth | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Unbound Spirit | yes | placed in game |  | 0 (+3 unknown) | 3 |
 
 ## Blackrock Depths
 
