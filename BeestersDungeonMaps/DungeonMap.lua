@@ -146,6 +146,7 @@ local SUBZONE_FLOORS = {
         ["Elders' Square"] = 2, ["The Gauntlet"] = 2, ["Slaughter Square"] = 2, ["The Slaughter House"] = 2,
     },
     alcaz = { ["Maximum Security"] = 2 },
+    scholo = { ["Chamber of Summoning"] = 2 },
     -- Its outdoor part (the first map); the deeper levels go by their own names.
     blackmaw = { ["Blackmaw Grove"] = 1, ["Blackmaw Stillwater"] = 1, ["Bonesnout's Thicket"] = 1, ["Defiled Peak"] = 1 },
     -- Learned in game.

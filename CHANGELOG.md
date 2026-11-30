@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Scholomance's Chamber of Summoning opens the second level of its map.
 - The bosses you summon for the Dungeon Set 2 (Tier 0.5) quests are kept apart from the dungeon's own: Mor Grayhoof, Isalien, Kormok, Lord Valthalak, Jarien & Sothos and Theldren. They come last in each dungeon's boss list, have a bronze ring on the map and their own part of the list of unplaced bosses, and don't count towards the bosses per level. Lord Valthalak, Jarien & Sothos and Theldren are new in the lists; Theldren stands in the Ring of Law. An option hides them all.
 - Lower and Upper Blackrock Spire are two separate instances now, each with its own map, bosses and quests. Lower has the first six levels (up to Overlord Wyrmthalak), Upper the Hall of Blackhand level and the Spire above it. Upper is listed as the 10-player raid it is. Inside, the addon knows which one you're in: Upper is the raid.
 - Quests are split between the two by the bosses they're about: the Seal of Ascension, Bijou and the worg pups in Lower; the Rookery eggs, Rend and Drakkisath in Upper. Every Blackrock Spire quest is in one of the two.
