@@ -41,8 +41,10 @@ SPLIT_QUESTS = {
     "lbrs": ["Kibler's Exotic Pets", "Doomrigger's Clasp", "Delivery to Ridgewell", "The Darkstone Tablet",
              "En-Ay-Es-Tee-Why", "Mother's Milk", "Operative Bijou", "Bijou's Belongings",
              "Bijou's Reconnaissance Report", "Message to Maxwell", "General Drakkisath's Command",
-             "Blackhand's Command", "Seal of Ascension"],
-    "ubrs": ["Egg Freezing", "Egg Collection", "The Matron Protectorate", "Mea Culpa, Lord Valthalak"],
+             "Blackhand's Command", "Seal of Ascension", "Blood and Thunder", "The Final Tablets"],
+    "ubrs": ["Egg Freezing", "Egg Collection", "The Matron Protectorate", "Mea Culpa, Lord Valthalak",
+             "Pip Quickwit, At Your Service!", "Oculus Illusions"],
+    "none": [],  # filed under Blackrock Spire, but not done there
 }
 SPLIT_WORDS = {"lbrs": ["lower blackrock spire", "lower blackrock"], "ubrs": ["upper blackrock spire", "upper blackrock"]}
 
@@ -398,6 +400,8 @@ def main():
         text = " ".join(t for t in text if isinstance(t, str)) if isinstance(text, list) else (text or "")
         text = (text + " " + (field(q, Q_NAME) or "")).lower()
         others = [k for k in SPLIT_WINGS if k != key]
+        if field(q, Q_NAME) in SPLIT_QUESTS["none"]:
+            return False
         if field(q, Q_NAME) in SPLIT_QUESTS.get(key, []):
             return True
         if any(field(q, Q_NAME) in SPLIT_QUESTS.get(k, []) for k in others):
