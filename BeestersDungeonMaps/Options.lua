@@ -45,6 +45,7 @@ function Layout:Checkbox(label, tooltip, key)
         ns.db[key] = self:GetChecked() and true or false
         ns:RefreshMapPins()
         if ns.UpdateDungeonTracker then ns:UpdateDungeonTracker() end
+        if ns.RefreshDungeonMap then ns:RefreshDungeonMap() end
     end)
     check:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -136,6 +137,8 @@ function ns:InitOptions()
     page:Header("Dungeon maps")
     page:Checkbox("Open the dungeon map inside dungeons",
         "When you open your map inside a dungeon, show that dungeon's map.", "autoOpenInside")
+    page:Checkbox("Show the Dungeon Set 2 bosses",
+        "Mor Grayhoof, Isalien, Kormok, Lord Valthalak, Jarien & Sothos and Theldren: only there when you summon them for the Dungeon Set 2 (Tier 0.5) quests. Shown with a bronze ring, apart from the dungeon's own bosses.", "showSetBosses")
     page:Checkbox("Show which boss drops an item",
         "Adds \"Dropped by: boss (dungeon)\" to the tooltip of every item the dungeon bosses drop.", "dropTooltip")
 

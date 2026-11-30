@@ -50,6 +50,8 @@ def norm(name):
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
 
+SET_NOTE = "Dungeon Set 2"
+
 JOURNAL_KEYS = {
     "the-hall-of-thanes": "hot", "ruins-of-lordaeron": "rol", "excavation-site-wetlands": "exc",
     "city-of-dalaran": "dal", "ragefire-chasm": "rfc", "wailing-caverns": "wc", "the-deadmines": "dm",
@@ -102,6 +104,9 @@ def with_journal(bosses, npcs):
     for key, entries in bosses.items():
         if key not in covered:
             result[key] = [(e, n, nid, "") for e, n, nid, *_ in entries]
+    # The Dungeon Set 2 bosses (only there when summoned) go after the dungeon's own bosses.
+    for key in result:
+        result[key].sort(key=lambda b: b[3] == SET_NOTE)
     return result
 
 

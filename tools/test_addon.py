@@ -920,6 +920,21 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         ns:OpenDungeonMap("dm")
         check("Deadmines: Ironclad Cove opens the second map", ns:CurrentDungeonFloor() == 2)
         ns:CloseDungeonMap(true)
+        -- The Dungeon Set 2 bosses are kept apart: last in the list, not in the boss counts.
+        local ubrsList = ns.Bosses.ubrs
+        check("the Dungeon Set 2 bosses come after the dungeon's own", ubrsList[#ubrsList][2] == "Lord Valthalak" and ns.IsSetBoss({ note = ubrsList[#ubrsList][4] }))
+        ns.db.showSetBosses = false
+        local hidden = true
+        for _, b in ipairs(ns.Bosses.brd) do end
+        ns:OpenDungeonMap("brd")
+        for _, b in ipairs(BeestersDungeonMapsView.BossButtons) do if b:IsShown() and b.boss.name == "Theldren" then hidden = false end end
+        check("the option hides the Dungeon Set 2 bosses", hidden)
+        ns.db.showSetBosses = true
+        ns:RefreshDungeonMap()
+        local shown = false
+        for _, b in ipairs(BeestersDungeonMapsView.BossButtons) do if b:IsShown() and b.boss.name == "Theldren" then shown = true end end
+        check("Theldren stands in the Ring of Law", shown)
+        ns:CloseDungeonMap(true)
         -- Blackrock Spire: one instance, two dungeons. Upper is the 10-player raid.
         GetInstanceInfo = function() return "Blackrock Spire", "party", 1, "Normal", 5, 0, false, 229 end
         check("Blackrock Spire in a 5-player group is Lower Blackrock Spire", ns.CurrentInstanceKey() == "lbrs")

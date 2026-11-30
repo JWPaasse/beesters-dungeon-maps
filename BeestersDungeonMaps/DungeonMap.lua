@@ -66,6 +66,13 @@ if ns.DungeonMaps and ns.Instances then
     end
 end
 
+-- Bosses that are only there when summoned for the Dungeon Set 2 (Tier 0.5) quests: Mor Grayhoof,
+-- Isalien, Kormok, Lord Valthalak, Jarien & Sothos, Theldren. Kept apart from the dungeon's own:
+-- a bronze ring, their own part of the boss list, left out of the boss counts. An option hides them.
+local SET_NOTE = "Dungeon Set 2"
+local function IsSetBoss(boss) return boss and boss.note == SET_NOTE end
+ns.IsSetBoss = IsSetBoss
+
 local function FloorName(key, index)
     local map = ns.DungeonMaps[key]
     local floor = map and map.floors[index]
@@ -91,11 +98,15 @@ local function BossesWithPositions(key)
             local p = (encounterID ~= 0 and byEncounter[encounterID]) or byName[Normalize(name)]
             local mine = custom and custom[name]
             if mine then p = { mine[1], mine[2], mine[3] } end
+            if note == SET_NOTE and ns.db and ns.db.showSetBosses == false then
+                -- hidden in the options
+            else
             table.insert(result, {
                 order = order, encounterID = encounterID, name = name, npcID = npcID,
                 note = note ~= "" and note or nil,
                 floor = p and p[1], x = p and p[2], y = p and p[3], custom = mine and true or nil,
             })
+            end
         end
     else
         -- No boss list from the game (yet): show the Journal's bosses as they are.
@@ -111,7 +122,7 @@ end
 local function BossesPerFloor(key)
     local counts = {}
     for _, b in ipairs(BossesWithPositions(key)) do
-        if b.floor then counts[b.floor] = (counts[b.floor] or 0) + 1 end
+        if b.floor and not IsSetBoss(b) then counts[b.floor] = (counts[b.floor] or 0) + 1 end
     end
     return counts
 end
@@ -241,7 +252,7 @@ function ns:InstanceStatus(key)
     end
     local total, placed, withLoot = 0, 0, 0
     for _, boss in ipairs(BossesWithPositions(key)) do
-        if boss.note ~= "Rare" then
+        if boss.note ~= "Rare" and not IsSetBoss(boss) then
             total = total + 1
             if boss.x then placed = placed + 1 end
             local loot = boss.npcID and ns.BossLoot and ns.BossLoot[boss.npcID]
@@ -583,6 +594,9 @@ local function RefreshLootPanel(panel)
     local boss = panel.boss
     panel.Title:SetText(boss.name)
     local line = BossLine(current.key, boss)
+    if IsSetBoss(boss) then
+        line = (line and (line .. " · ") or "") .. "Dungeon Set 2, summoned"
+    end
     panel.Sub:SetText(line or "")
     panel.Sub:SetShown(line ~= nil)
     local groups, waiting = LootGroups(boss)
@@ -888,14 +902,22 @@ local function UpdateBossPin(button)
     button.Ring:Show()
     -- Rare bosses get a silver ring, like the silver dragon round a rare's portrait in the game.
     local rare = boss and boss.note == "Rare"
-    button.Ring:SetDesaturated(rare)
-    if rare then button.Ring:SetVertexColor(0.9, 0.92, 1) else button.Ring:SetVertexColor(1, 1, 1) end
+    local summoned = IsSetBoss(boss)
+    button.Ring:SetDesaturated(rare or summoned)
+    if rare then
+        button.Ring:SetVertexColor(0.9, 0.92, 1)
+    elseif summoned then
+        -- Bronze: summoned for the Dungeon Set 2 quests, not one of the dungeon's own bosses.
+        button.Ring:SetVertexColor(0.85, 0.55, 0.3)
+    else
+        button.Ring:SetVertexColor(1, 1, 1)
+    end
     button.BadgeBack:SetShown(portrait)
     button.Badge:SetShown(portrait)
     button.Icon:SetShown(not portrait)
     button.Highlight:ClearAllPoints()
     button.Highlight:SetTexture(GOLD_RING)
-    button.Highlight:SetDesaturated(rare)
+    button.Highlight:SetDesaturated(rare or summoned)
     button.Highlight:SetSize(RING_SIZE, RING_SIZE)
     button.Highlight:SetPoint("CENTER")
 end
@@ -1088,6 +1110,7 @@ function ShowFloor(index)
 
     -- Boss pins on this floor; bosses without a known position go in the list.
     local bosses = BossesWithPositions(current.key)
+    local setHeader = false
     local pinIndex, rowIndex = 0, 0
     for _, boss in ipairs(bosses) do
         if boss.x and boss.floor == index then
@@ -1098,9 +1121,27 @@ function ShowFloor(index)
             UpdateBossPin(button)
             button:Show()
         elseif not boss.x then
+            -- The summoned Dungeon Set 2 bosses get their own part of the list, under a header.
+            if IsSetBoss(boss) and not setHeader then
+                setHeader = true
+                rowIndex = rowIndex + 1
+                local header = view.ListRows[rowIndex] or CreateListRow(view.List)
+                view.ListRows[rowIndex] = header
+                header.boss, header.isHeader = nil, true
+                header.Icon:Hide()
+                header.Text:SetText("|cffd9a066" .. SET_NOTE .. "|r")
+                header:EnableMouse(false)
+                header:SetWidth(header.Text:GetStringWidth() + 24)
+                header:ClearAllPoints()
+                header:SetPoint("TOPLEFT", view.List, "TOPLEFT", 8, -24 - (rowIndex - 1) * 18)
+                header:Show()
+            end
             rowIndex = rowIndex + 1
             local row = view.ListRows[rowIndex] or CreateListRow(view.List)
             view.ListRows[rowIndex] = row
+            row.isHeader = nil
+            row.Icon:Show()
+            row:EnableMouse(true)
             row.boss, row.total = boss, #bosses
             row.Text:SetText(boss.name)
             row:SetWidth(row.Text:GetStringWidth() + 24)
@@ -1274,6 +1315,11 @@ function ns:IsDungeonMapOpen()
 end
 
 function ns:CurrentDungeonFloor() return current.floor end
+
+-- Draw the open dungeon map again (after an option changed what it shows).
+function ns:RefreshDungeonMap()
+    if ns:IsDungeonMapOpen() and current.key and current.floor then ShowFloor(current.floor) end
+end
 
 -- Picking a level from the floor menu.
 function ns.PickDungeonFloor(index)

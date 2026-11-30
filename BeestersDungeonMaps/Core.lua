@@ -21,6 +21,7 @@ ns.defaults = {
     suggestDungeons = true,
     dungeonTracker = true,
     dropTooltip = true,
+    showSetBosses = true,
     dungeonTrackerFontSize = 12,
 }
 
