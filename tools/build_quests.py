@@ -26,6 +26,7 @@ from build_data import lua_str, parse_area_to_uimap, parse_dungeons  # noqa: E40
 Q_NAME, Q_STARTED_BY, Q_FINISHED_BY, Q_REQ_LEVEL, Q_LEVEL, Q_RACES, Q_CLASSES = 1, 2, 3, 4, 5, 6, 7
 Q_OBJ_TEXT, Q_OBJECTIVES, Q_SOURCE_ITEM, Q_PRE_GROUP, Q_PRE_SINGLE = 8, 10, 11, 12, 13
 Q_REQ_MIN_REP = 19
+Q_EXCLUSIVE_TO = 16
 Q_ZONE, Q_REQ_SOURCE_ITEMS, Q_NEXT_IN_CHAIN, Q_SPECIAL_FLAGS, Q_BREADCRUMB_FOR = 17, 21, 22, 24, 27
 N_NAME, N_MIN_LEVEL, N_MAX_LEVEL, N_RANK, N_SPAWNS, N_ZONE, N_SUBNAME = 1, 4, 5, 6, 7, 9, 14
 O_NAME, O_SPAWNS = 1, 4
@@ -514,6 +515,8 @@ def main():
             # needs, and its objective items. The tracker shows one when it's in your bags and
             # can be used (the game says which; most objective items can't).
             "rep": field(q, Q_REQ_MIN_REP) or None,
+            # Quests you can do only one of (two versions of one quest): the game offers one.
+            "exclusive": ids(field(q, Q_EXCLUSIVE_TO)),
             "use": list(dict.fromkeys(one_or_ids(field(q, Q_SOURCE_ITEM)) + one_or_ids(field(q, Q_REQ_SOURCE_ITEMS)) + obj_items)),
         }
 
@@ -573,7 +576,7 @@ def main():
     out += ["}", "",
             "-- [questID] = { name, level, requiredLevel, faction ('H'/'A'/nil), objective text,",
             "--   startNpc, startObject, startItem, endNpc, endObject, preAny, preAll, objectiveItems, rewards,",
-            "--   classes, repeatable, followUpOf, objectiveCreatures, useItems, minReputation {factionID, value} }",
+            "--   classes, repeatable, followUpOf, objectiveCreatures, useItems, minReputation {factionID, value}, exclusiveTo }",
             "ns.Quests = {"]
     for qid, r in quest_rows.items():
         parts = [
@@ -589,6 +592,7 @@ def main():
             lua_list(r["kills"]),
             lua_list(r["use"]) if r["use"] else "nil",
             lua_list(r["rep"]) if r["rep"] else "nil",
+            lua_list(r["exclusive"]) if r["exclusive"] else "nil",
         ]
         out.append(f"    [{qid}] = {{{','.join(parts)}}},")
     out += ["}", "", "-- [npcID] = { name, title, minLevel, maxLevel, rank, {uiMapID, x, y} }", "ns.NPCs = {"]

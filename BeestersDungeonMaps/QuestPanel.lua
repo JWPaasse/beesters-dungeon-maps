@@ -30,7 +30,7 @@ local tab = "dungeon"
 local function Q(id) return ns.Quests and ns.Quests[id] end
 local F = { NAME = 1, LEVEL = 2, REQ = 3, FACTION = 4, TEXT = 5, START_NPC = 6, START_OBJ = 7, START_ITEM = 8,
     END_NPC = 9, END_OBJ = 10, PRE_ANY = 11, PRE_ALL = 12, ITEMS = 13, REWARDS = 14, CLASSES = 15, REPEATABLE = 16,
-    KILLS = 18, REP = 20 }
+    KILLS = 18, REP = 20, EXCLUSIVE = 21 }
 
 local function IsDone(id)
     return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(id) or false
@@ -179,12 +179,30 @@ end
 -- Building the list
 ----------------------------------------------------------------------
 
+-- Two versions of one quest (The Darkreaver Menace): you can only do one. Show the one in your
+-- log or done; with neither, only the first of them.
+local function Shadowed(id, q, list)
+    local others = q[F.EXCLUSIVE]
+    if type(others) ~= "table" or #others == 0 then return false end
+    if InLog(id) or IsDone(id) then return false end
+    for _, other in ipairs(others) do
+        if InLog(other) or IsDone(other) then return true end
+    end
+    local listed = {}
+    for _, lid in ipairs(list) do listed[lid] = true end
+    for _, other in ipairs(others) do
+        if listed[other] and other < id then return true end
+    end
+    return false
+end
+
 local function Classify(key)
     local groups = { log = {}, available = {}, inside = {}, done = {} }
     local seen = {}
-    for _, id in ipairs(ns.DungeonQuests and ns.DungeonQuests[key] or {}) do
+    local list = ns.DungeonQuests and ns.DungeonQuests[key] or {}
+    for _, id in ipairs(list) do
         local q = Q(id)
-        if q and not seen[id] and ForPlayer(q) then
+        if q and not seen[id] and ForPlayer(q) and not Shadowed(id, q, list) then
             seen[id] = true
             local entry = { id = id, q = q }
             if IsDone(id) and not q[F.REPEATABLE] then

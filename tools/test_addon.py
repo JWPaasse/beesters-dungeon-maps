@@ -935,6 +935,16 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         for _, b in ipairs(BeestersDungeonMapsView.BossButtons) do if b:IsShown() and b.boss.name == "Theldren" then shown = true end end
         check("Theldren stands in the Ring of Law", shown)
         ns:CloseDungeonMap(true)
+        -- Two versions of one quest: only the one in your log shows.
+        local realIndex2, realClass = C_QuestLog.GetLogIndexForQuestID, UnitClass
+        UnitClass = function() return "Shaman", "SHAMAN", 7 end
+        C_QuestLog.GetLogIndexForQuestID = function(id) if id == 7668 then return 3 end end
+        local other = false
+        for _, g in pairs(ns.ClassifyDungeonQuests("scholo")) do
+            for _, e in ipairs(g) do if e.id == 8258 then other = true end end
+        end
+        C_QuestLog.GetLogIndexForQuestID, UnitClass = realIndex2, realClass
+        check("of two versions of a quest only the one in your log shows", not other)
         -- Blackrock Spire: one instance, two dungeons. Upper is the 10-player raid.
         GetInstanceInfo = function() return "Blackrock Spire", "party", 1, "Normal", 5, 0, false, 229 end
         check("Blackrock Spire in a 5-player group is Lower Blackrock Spire", ns.CurrentInstanceKey() == "lbrs")
