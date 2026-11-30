@@ -859,6 +859,13 @@
 "|cff1eff00Use: Recombines the left, right and top pieces of Lord Valthalak's Amulet into one whole.|r",
 "|cffffd100\"This section of the amulet vibrates with a palpable fervor to be rejoined with its sibling pieces.\"|r"
 ],
+"22047": [
+"|cffffffffTop Piece of Lord Valthalak's Amulet|r",
+"Quest Item",
+"Unique",
+"|cff1eff00Use: Recombines the left, right and top pieces of Lord Valthalak's Amulet into one whole.|r",
+"|cffffd100\"This object feels wrong to the touch, as if an evil within is trying to escape.\"|r"
+],
 "22206": [
 "|cff1eff00Bouquet of Red Roses|r",
 "Binds when picked up",

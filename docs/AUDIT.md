@@ -8,7 +8,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Alcaz Prison | 5/5 | 0/5 | 0 | 19 | 15 |
 | Blackfathom Deeps | 6/6 | 0/6 | 0 | 35 | 3 |
 | Blackmaw Hold | 7/7 | 0/7 | 0 | 27 | 21 |
-| Blackrock Depths | 18/18 | 0/18 | 1 | 82 | 1 |
+| Blackrock Depths | 19/19 | 0/19 | 2 | 82 | 1 |
 | City of Dalaran | 8/8 | 0/8 | 0 | 24 | 24 |
 | Dire Maul East | 5/6 | 0/6 | 0 | 31 | 0 |
 | Dire Maul North | 6/6 | 0/6 | 0 | 47 | 0 |
@@ -28,15 +28,15 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Scholomance | 12/15 | 0/15 | 1 | 241 | 4 |
 | Shadowfang Keep | 10/10 | 0/10 | 0 | 35 | 7 |
 | Shaper's Terrace | 0/11 | 0/11 | 1 | 32 | 29 |
-| Stratholme | 16/17 | 0/17 | 0 | 130 | 9 |
+| Stratholme | 16/18 | 0/18 | 0 | 131 | 9 |
 | Sunken Temple | 6/7 | 0/7 | 3 | 20 | 1 |
 | The Deadmines | 8/8 | 0/8 | 0 | 35 | 5 |
 | The Drowned City | 6/6 | 0/6 | 1 | 15 | 15 |
 | The Stockade | 5/6 | 0/6 | 0 | 23 | 15 |
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
-| Upper Blackrock Spire | 6/7 | 0/7 | 0 | 60 | 0 |
+| Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 219/243 | 0/243 | 7 | 1256 | 247 |
+| **All** | 220/246 | 0/246 | 8 | 1265 | 247 |
 
 ## Alcaz Prison
 
@@ -93,6 +93,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Emperor Dagran Thaurissan | yes | journal |  | 12 | 0 |
 | Warder Stilgiss & Verek | yes | journal |  | 4 | 0 |
 | Panzor the Invincible | yes | spawn point |  | 4 | 0 |
+| Theldren | yes | placed in game |  | 0 | 0 |
 
 ## City of Dalaran
 
@@ -187,7 +188,6 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Highlord Omokk | yes | ? |  | 7 | 0 |
 | Shadow Hunter Vosh'gajin | yes | ? |  | 6 | 1 |
 | War Master Voone | yes | ? |  | 7 | 0 |
-| Mor Grayhoof | **no** | — |  | 5 (+1 unknown) | 0 |
 | Mother Smolderweb | yes | ? |  | 4 (+1 unknown) | 0 |
 | Urok Doomhowl | yes | ? |  | 4 | 0 |
 | Quartermaster Zigris | yes | ? |  | 2 (+1 unknown) | 0 |
@@ -198,6 +198,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Spirestone Battle Lord | yes | ? |  | 2 | 0 |
 | Bannok Grimaxe | yes | ? |  | 3 | 0 |
 | Crystal Fang | yes | ? |  | 3 | 0 |
+| Mor Grayhoof | **no** | — |  | 5 (+1 unknown) | 0 |
 
 ## Maraudon
 
@@ -289,7 +290,6 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Marduk Blackpool | yes | spawn point |  | 2 (+2 unknown) | 2 |
 | Vectus | yes | spawn point |  | 2 (+4 unknown) | 2 |
 | Ras Frostwhisper | yes | spawn point |  | 13 (+2 unknown) | 0 |
-| Kormok | **no** | — |  | 5 | 0 |
 | Instructor Malicia | yes | spawn point |  | 28 | 0 |
 | Doctor Theolen Krastinov | yes | spawn point |  | 27 (+1 unknown) | 0 |
 | Lorekeeper Polkelt | yes | spawn point |  | 29 | 0 |
@@ -297,6 +297,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Lord Alexei Barov | yes | spawn point |  | 27 | 0 |
 | Lady Illucia Barov | yes | spawn point |  | 28 | 0 |
 | Darkmaster Gandling | yes | placed in game |  | 19 | 0 |
+| Kormok | **no** | — |  | 5 | 0 |
 
 ## Shadowfang Keep
 
@@ -350,6 +351,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Ramstein the Gorger | yes | journal |  | 6 | 0 |
 | Baron Rivendare | yes | journal |  | 23 | 0 |
 | Stonespine | yes | spawn point |  | 3 | 0 |
+| Jarien & Sothos | **no** | — |  | 1 | 0 |
 
 ## Sunken Temple
 
@@ -422,6 +424,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | The Beast | yes | ? |  | 10 | 0 |
 | General Drakkisath | yes | ? |  | 19 | 0 |
 | Jed Runewatcher | yes | ? |  | 3 | 0 |
+| Lord Valthalak | **no** | — |  | 8 | 0 |
 
 ## Wailing Caverns
 
