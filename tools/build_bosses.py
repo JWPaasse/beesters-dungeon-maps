@@ -58,7 +58,7 @@ JOURNAL_KEYS = {
     "scarlet-monastery-armory": "sm", "scarlet-monastery-cathedral": "sm", "razorfen-downs": "rfd",
     "uldaman": "ulda", "zulfarrak": "zf", "maraudon": "mara", "the-temple-of-atalhakkar": "st",
     "blackrock-depths": "brd", "dire-maul-east": "dme", "dire-maul-west": "dmw", "dire-maul-north": "dmn",
-    "scholomance": "scholo", "lower-blackrock-spire": "brs", "upper-blackrock-spire": "brs",
+    "scholomance": "scholo", "lower-blackrock-spire": "lbrs", "upper-blackrock-spire": "ubrs",
     "stratholme-live": "strat", "stratholme-undead": "strat",
     "kroldok-stronghold": "kroldok",
 }
@@ -278,7 +278,7 @@ def main():
         map_id = info.get("map")
         wing = {norm(n) for n in info.get("bosses", [])}
         area = int(area_str)
-        areas = {area, *(dungeons.get(area, {}).get("alternates") or [])}
+        areas = {area, *(dungeons.get(area, {}).get("alternates") or []), *info.get("areas", [])}
         chosen, seen = [], set()
         for row in rows:
             if int(row["MapID"]) != map_id or int(row["DifficultyID"]) not in DIFFICULTIES:

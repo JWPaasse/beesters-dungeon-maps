@@ -140,12 +140,53 @@
       "map": 230
     },
     "1583": {
-      "key": "brs",
-      "name": "Blackrock Spire",
+      "key": "lbrs",
+      "name": "Lower Blackrock Spire",
       "kind": "dungeon",
       "levels": "55-60",
-      "note": "Lower and Upper Blackrock Spire.",
-      "map": 229
+      "map": 229,
+      "bosses": [
+        "Highlord Omokk",
+        "Shadow Hunter Vosh'gajin",
+        "War Master Voone",
+        "Mother Smolderweb",
+        "Urok Doomhowl",
+        "Quartermaster Zigris",
+        "Halycon",
+        "Gizrul the Slavener",
+        "Overlord Wyrmthalak"
+      ]
+    },
+    "7307": {
+      "key": "ubrs",
+      "name": "Upper Blackrock Spire",
+      "kind": "raid",
+      "size": "10 players",
+      "levels": "55-60",
+      "map": 229,
+      "bosses": [
+        "Pyroguard Emberseer",
+        "Solakar Flamewreath",
+        "Warchief Rend Blackhand",
+        "Gyth",
+        "The Beast",
+        "General Drakkisath"
+      ],
+      "areas": [
+        1583
+      ],
+      "entrance": [
+        [
+          1427,
+          34.8,
+          85.3
+        ],
+        [
+          1428,
+          29.4,
+          38.3
+        ]
+      ]
     },
     "10026": {
       "key": "dme",

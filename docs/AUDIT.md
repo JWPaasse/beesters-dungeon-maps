@@ -7,9 +7,8 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 |---|---|---|---|---|---|
 | Alcaz Prison | 5/5 | 0/5 | 0 | 19 | 15 |
 | Blackfathom Deeps | 6/6 | 0/6 | 0 | 35 | 3 |
-| Blackmaw Hold | 0/7 | 0/7 | 0 | 27 | 21 |
+| Blackmaw Hold | 7/7 | 0/7 | 0 | 27 | 21 |
 | Blackrock Depths | 18/18 | 0/18 | 1 | 82 | 1 |
-| Blackrock Spire | 19/21 | 0/21 | 0 | 123 | 1 |
 | City of Dalaran | 8/8 | 0/8 | 0 | 24 | 24 |
 | Dire Maul East | 5/6 | 0/6 | 0 | 31 | 0 |
 | Dire Maul North | 6/6 | 0/6 | 0 | 47 | 0 |
@@ -18,6 +17,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Gnomeregan | 6/6 | 0/6 | 0 | 24 | 4 |
 | Hall of Thanes | 4/4 | 0/4 | 0 | 12 | 12 |
 | Krol'dok Stronghold | 6/6 | 0/6 | 0 | 22 | 19 |
+| Lower Blackrock Spire | 13/14 | 0/14 | 0 | 63 | 1 |
 | Maraudon | 9/9 | 0/9 | 0 | 29 | 1 |
 | Onyxia's Lair | 1/1 | 0/1 | 0 | 20 | 0 |
 | Ragefire Chasm | 4/4 | 0/4 | 0 | 15 | 6 |
@@ -34,8 +34,9 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | The Drowned City | 6/6 | 0/6 | 1 | 15 | 15 |
 | The Stockade | 5/6 | 0/6 | 0 | 23 | 15 |
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
+| Upper Blackrock Spire | 6/7 | 0/7 | 0 | 60 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 212/243 | 0/243 | 7 | 1256 | 247 |
+| **All** | 219/243 | 0/243 | 7 | 1256 | 247 |
 
 ## Alcaz Prison
 
@@ -62,13 +63,13 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Withermaw | **no** | — |  | 0 (+4 unknown) | 3 |
-| Impaan the Imprisoner | **no** | — |  | 0 (+3 unknown) | 3 |
-| Elder Shaman Bloodmane | **no** | — |  | 0 (+5 unknown) | 3 |
-| Bonesnout the Unbroken | **no** | — |  | 0 (+4 unknown) | 3 |
-| Varrox Bleakhoof | **no** | — |  | 0 (+5 unknown) | 3 |
-| Blackmaw Behemoth | **no** | — |  | 0 (+3 unknown) | 3 |
-| Unbound Spirit | **no** | — |  | 0 (+3 unknown) | 3 |
+| Withermaw | yes | placed in game |  | 0 (+4 unknown) | 3 |
+| Impaan the Imprisoner | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Elder Shaman Bloodmane | yes | placed in game |  | 0 (+5 unknown) | 3 |
+| Bonesnout the Unbroken | yes | placed in game |  | 0 (+4 unknown) | 3 |
+| Varrox Bleakhoof | yes | placed in game |  | 0 (+5 unknown) | 3 |
+| Blackmaw Behemoth | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Unbound Spirit | yes | placed in game |  | 0 (+3 unknown) | 3 |
 
 ## Blackrock Depths
 
@@ -92,32 +93,6 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Emperor Dagran Thaurissan | yes | journal |  | 12 | 0 |
 | Warder Stilgiss & Verek | yes | journal |  | 4 | 0 |
 | Panzor the Invincible | yes | spawn point |  | 4 | 0 |
-
-## Blackrock Spire
-
-| Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
-|---|---|---|---|---|---|
-| Highlord Omokk | yes | journal |  | 7 | 0 |
-| Shadow Hunter Vosh'gajin | yes | journal |  | 6 | 1 |
-| War Master Voone | yes | journal |  | 7 | 0 |
-| Mor Grayhoof | **no** | — |  | 5 (+1 unknown) | 0 |
-| Mother Smolderweb | yes | journal |  | 4 (+1 unknown) | 0 |
-| Urok Doomhowl | yes | journal |  | 4 | 0 |
-| Quartermaster Zigris | yes | journal |  | 2 (+1 unknown) | 0 |
-| Halycon | yes | journal |  | 4 | 0 |
-| Gizrul the Slavener | yes | journal |  | 4 | 0 |
-| Overlord Wyrmthalak | yes | journal |  | 7 | 0 |
-| Spirestone Butcher | yes | spawn point |  | 2 | 0 |
-| Spirestone Battle Lord | yes | spawn point |  | 2 | 0 |
-| Bannok Grimaxe | yes | spawn point |  | 3 | 0 |
-| Crystal Fang | yes | spawn point |  | 3 | 0 |
-| Pyroguard Emberseer | yes | wowhead |  | 4 (+1 unknown) | 0 |
-| Solakar Flamewreath | **no** | — |  | 5 | 0 |
-| Goraluk Anvilcrack | yes | spawn point |  | 5 (+1 unknown) | 0 |
-| Warchief Rend Blackhand & Gyth | yes | spawn point |  | 12 | 0 |
-| The Beast | yes | spawn point |  | 10 | 0 |
-| General Drakkisath | yes | spawn point |  | 19 | 0 |
-| Jed Runewatcher | yes | spawn point |  | 3 | 0 |
 
 ## City of Dalaran
 
@@ -204,6 +179,25 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Nar'gurk | yes | placed in game |  | 0 (+4 unknown) | 3 |
 | Bossman Toof | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Overlord Mugg | yes | placed in game |  | 0 (+5 unknown) | 4 |
+
+## Lower Blackrock Spire
+
+| Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
+|---|---|---|---|---|---|
+| Highlord Omokk | yes | ? |  | 7 | 0 |
+| Shadow Hunter Vosh'gajin | yes | ? |  | 6 | 1 |
+| War Master Voone | yes | ? |  | 7 | 0 |
+| Mor Grayhoof | **no** | — |  | 5 (+1 unknown) | 0 |
+| Mother Smolderweb | yes | ? |  | 4 (+1 unknown) | 0 |
+| Urok Doomhowl | yes | ? |  | 4 | 0 |
+| Quartermaster Zigris | yes | ? |  | 2 (+1 unknown) | 0 |
+| Halycon | yes | ? |  | 4 | 0 |
+| Gizrul the Slavener | yes | ? |  | 4 | 0 |
+| Overlord Wyrmthalak | yes | ? |  | 7 | 0 |
+| Spirestone Butcher | yes | ? |  | 2 | 0 |
+| Spirestone Battle Lord | yes | ? |  | 2 | 0 |
+| Bannok Grimaxe | yes | ? |  | 3 | 0 |
+| Crystal Fang | yes | ? |  | 3 | 0 |
 
 ## Maraudon
 
@@ -416,6 +410,18 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Galgann Firehammer | yes | journal |  | 4 | 0 |
 | Grimlok | yes | journal |  | 3 | 0 |
 | Archaedas | yes | journal |  | 3 (+1 unknown) | 1 |
+
+## Upper Blackrock Spire
+
+| Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
+|---|---|---|---|---|---|
+| Pyroguard Emberseer | yes | ? |  | 4 (+1 unknown) | 0 |
+| Solakar Flamewreath | **no** | — |  | 5 | 0 |
+| Goraluk Anvilcrack | yes | ? |  | 5 (+1 unknown) | 0 |
+| Warchief Rend Blackhand & Gyth | yes | ? |  | 12 | 0 |
+| The Beast | yes | ? |  | 10 | 0 |
+| General Drakkisath | yes | ? |  | 19 | 0 |
+| Jed Runewatcher | yes | ? |  | 3 | 0 |
 
 ## Wailing Caverns
 

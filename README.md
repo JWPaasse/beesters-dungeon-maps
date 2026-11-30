@@ -9,7 +9,7 @@ It's built to look like part of the game: the world map's own pins and menus, th
 ## What it does
 
 **On the world map**
-- Dungeon and raid entrances on zone and continent maps. Hover one for its level range, and whether it's new in Forever. Blackrock Mountain shows both Blackrock Depths and Blackrock Spire.
+- Dungeon and raid entrances on zone and continent maps. Hover one for its level range, and whether it's new in Forever. Blackrock Mountain shows Blackrock Depths and Lower and Upper Blackrock Spire.
 - A **Dungeons** menu in the map's top bar (World › Kalimdor › Durotar › Dungeons) to open any dungeon in the zone you're looking at.
 - The newest Forever dungeons (The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) have entrances and maps too. The two Hyjal raids are listed as "coming soon".
 

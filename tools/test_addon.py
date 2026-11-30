@@ -289,7 +289,7 @@ def main():
         pin:OnAcquired(ns.Entrances[1427][1], 0.5, 0.5, "dungeon")
         pin:OnMouseEnter()
         pin:OnMouseLeave()
-        check("pin and tooltip code runs (Blackrock Mountain, 2 dungeons)", true)
+        check("pin and tooltip code runs (Blackrock Mountain, 3 instances)", true)
 
         -- Dungeon maps
         ns:InitDungeonMap()
@@ -297,7 +297,7 @@ def main():
         for _, m in pairs(ns.DungeonMaps) do
             if m.placeholder then placeholders = placeholders + 1 else mapCount = mapCount + 1 end
         end
-        check("31 dungeon maps (22 classic, 9 by Santiago Reyes)", mapCount == 31)
+        check("32 dungeon maps (23 classic, 9 by Santiago Reyes)", mapCount == 32)
         check("every dungeon has a map now (Blackmaw Hold: six levels)", placeholders == 0 and #ns.DungeonMaps.blackmaw.floors == 6)
         local missingMaps = {}
         for key in pairs(ns.Instances) do if not ns.DungeonMaps[key] then table.insert(missingMaps, key) end end
@@ -920,6 +920,13 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         ns:OpenDungeonMap("dm")
         check("Deadmines: Ironclad Cove opens the second map", ns:CurrentDungeonFloor() == 2)
         ns:CloseDungeonMap(true)
+        -- Blackrock Spire: one instance, two dungeons. Upper is the 10-player raid.
+        GetInstanceInfo = function() return "Blackrock Spire", "party", 1, "Normal", 5, 0, false, 229 end
+        check("Blackrock Spire in a 5-player group is Lower Blackrock Spire", ns.CurrentInstanceKey() == "lbrs")
+        GetInstanceInfo = function() return "Blackrock Spire", "raid", 9, "10 Player", 10, 0, false, 229 end
+        check("Blackrock Spire as a raid is Upper Blackrock Spire", ns.CurrentInstanceKey() == "ubrs")
+        check("Lower and Upper Blackrock Spire have their own bosses",
+            ns.Bosses.lbrs and ns.Bosses.ubrs and ns.Bosses.lbrs[1][2] == "Highlord Omokk" and ns.Bosses.ubrs[1][2] == "Pyroguard Emberseer")
         -- Sunken Temple: the lower level only shows when picked, and then stays.
         GetInstanceInfo = function() return "Sunken Temple", "party", 1, "Normal", 5, 0, false, 109 end
         runEvent(nil, "PLAYER_ENTERING_WORLD")

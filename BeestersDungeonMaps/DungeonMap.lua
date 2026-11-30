@@ -1470,10 +1470,16 @@ end
 local function CurrentInstanceKey()
     local inInstance = IsInInstance()
     if not inInstance then return nil end
-    local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+    local name, instanceType, _, _, maxPlayers, _, _, instanceID = GetInstanceInfo()
     local key = ns.InstanceByMap and ns.InstanceByMap[instanceID]
     if key == "dme" and ns.db.lastDireMaulWing then
         key = ns.db.lastDireMaulWing
+    end
+    -- Lower and Upper Blackrock Spire are one instance: Upper is the 10-player raid.
+    if key == "lbrs" or key == "ubrs" then
+        local upper = instanceType == "raid" or (maxPlayers or 0) > 5
+            or (type(name) == "string" and name:find("Upper") ~= nil)
+        key = upper and "ubrs" or "lbrs"
     end
     return key
 end

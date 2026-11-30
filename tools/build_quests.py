@@ -33,6 +33,18 @@ I_NAME, I_NPC_DROPS, I_OBJECT_DROPS, I_START_QUEST, I_QUEST_REWARDS = 1, 2, 3, 5
 
 # Dire Maul quests are filed under the whole of Dire Maul (2557), not a wing.
 EXTRA_QUEST_AREAS = {"dme": [2557], "dmn": [2557], "dmw": [2557]}
+# Wings with one quest area between them, split by their bosses (tools/boss_lists.json) and names.
+SPLIT_WINGS = {"lbrs": "lower-blackrock-spire", "ubrs": "upper-blackrock-spire"}
+# Quests that name no boss, by where they're done (classic quest guides): the worg pups, spider
+# eggs and Bijou in Lower; the Rookery eggs and Valthalak's summoning in Upper.
+SPLIT_QUESTS = {
+    "lbrs": ["Kibler's Exotic Pets", "Doomrigger's Clasp", "Delivery to Ridgewell", "The Darkstone Tablet",
+             "En-Ay-Es-Tee-Why", "Mother's Milk", "Operative Bijou", "Bijou's Belongings",
+             "Bijou's Reconnaissance Report", "Message to Maxwell", "General Drakkisath's Command",
+             "Blackhand's Command", "Seal of Ascension"],
+    "ubrs": ["Egg Freezing", "Egg Collection", "The Matron Protectorate", "Mea Culpa, Lord Valthalak"],
+}
+SPLIT_WORDS = {"lbrs": ["lower blackrock spire", "lower blackrock"], "ubrs": ["upper blackrock spire", "upper blackrock"]}
 
 
 def to_py(value):
@@ -322,6 +334,7 @@ def main():
     for area_str, info in curated.items():
         area = int(area_str)
         areas = [area] + (dungeons.get(area, {}).get("alternates") or []) + EXTRA_QUEST_AREAS.get(info["key"], []) \
+            + info.get("areas", []) \
             + (info.get("findQuests") or {}).get("areas", [])
         for a in areas:
             area_to_key.setdefault(a, []).append(info["key"])
@@ -359,6 +372,50 @@ def main():
                 continue
             keep.append(qid)
         dungeon_quests[key] = keep
+
+    # Wings that share one instance and one quest area (Lower and Upper Blackrock Spire): a quest
+    # goes under the wing whose bosses it's about, or whose name its text says. A quest that
+    # names no boss of either stays under both.
+    journal = json.loads((ROOT / "tools" / "boss_lists.json").read_text(encoding="utf-8"))["journal"]
+    wing_npcs = {key: {n for _, npc_ids, _ in journal.get(slug, []) for n in npc_ids}
+                 for key, slug in SPLIT_WINGS.items()}
+    wing_words = {key: words for key, words in SPLIT_WORDS.items()}
+
+    def quest_npcs(q):
+        objectives = field(q, Q_OBJECTIVES) or []
+        found = {field(o, 1) for o in (field(objectives, 1) or []) if field(o, 1)}
+        for o in field(objectives, 3) or []:
+            it = item(field(o, 1)) if field(o, 1) else None
+            if it:
+                found.update(ids(field(it, I_NPC_DROPS)))
+        return found
+
+    def wing_keep(key, qid):
+        q = quest(qid)
+        if q is None:
+            return True
+        text = field(q, Q_OBJ_TEXT)
+        text = " ".join(t for t in text if isinstance(t, str)) if isinstance(text, list) else (text or "")
+        text = (text + " " + (field(q, Q_NAME) or "")).lower()
+        others = [k for k in SPLIT_WINGS if k != key]
+        if field(q, Q_NAME) in SPLIT_QUESTS.get(key, []):
+            return True
+        if any(field(q, Q_NAME) in SPLIT_QUESTS.get(k, []) for k in others):
+            return False
+        if any(w in text for w in wing_words[key]):
+            return True
+        if any(w in text for k in others for w in wing_words[k]):
+            return False
+        npcs = quest_npcs(q)
+        if npcs & wing_npcs[key]:
+            return True
+        return not any(npcs & wing_npcs[k] for k in others)
+
+    for key in SPLIT_WINGS:
+        if key in dungeon_quests:
+            dungeon_quests[key] = [qid for qid in dungeon_quests[key] if wing_keep(key, qid)]
+        if key in log_only:
+            log_only[key] = [qid for qid in log_only[key] if wing_keep(key, qid)]
 
     # Lead-in quests (everything that must be done first) and direct follow-ups.
     wanted = set(core)

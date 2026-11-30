@@ -12,7 +12,7 @@ The aim from day one: nothing in this addon should look like an addon. Every par
 ## Features
 
 **Dungeon and raid entrances**
-- Every entrance on your zone and continent maps. Hover one for its level range and whether it's new in Forever. Blackrock Mountain shows both Blackrock Depths and Blackrock Spire.
+- Every entrance on your zone and continent maps. Hover one for its level range and whether it's new in Forever. Blackrock Mountain shows Blackrock Depths and Lower and Upper Blackrock Spire.
 - A **Dungeons** menu in the map's top bar opens any dungeon in the zone you're looking at, even from the other side of the world.
 
 **Minimap button**

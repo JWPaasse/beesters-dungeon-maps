@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Lower and Upper Blackrock Spire are two separate instances now, each with its own map, bosses and quests. Lower has the first six levels (up to Overlord Wyrmthalak), Upper the Hall of Blackhand level and the Spire above it. Upper is listed as the 10-player raid it is. Inside, the addon knows which one you're in: Upper is the raid.
+- Quests are split between the two by the bosses they're about: the Seal of Ascension, Bijou and the worg pups in Lower; the Rookery eggs, Rend and Drakkisath in Upper. The few that name neither stay under both.
+
 ## 1.9.0
 
 - Opening the map in a fight no longer shows just the brown background. The game doesn't let addons bring its own map picture back during a fight, so once the dungeon map is up it stays up until the fight is over.

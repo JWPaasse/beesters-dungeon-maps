@@ -78,7 +78,7 @@ def main():
     for area_str, info in curated.items():
         area = int(area_str)
         src = dungeons.get(area)
-        if not src and not info.get("zone"):
+        if not src and not info.get("zone") and not info.get("entrance"):
             problems.append(f"{info['name']}: AreaID {area} not found in QuestieDB")
             continue
         instances.append((info, area))
