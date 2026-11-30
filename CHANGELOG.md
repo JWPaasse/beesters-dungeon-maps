@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.0
 
 - Quests that come in two versions you can only do one of (The Darkreaver Menace) show once: the one in your log or done, otherwise just one of them.
 - Scholomance's Chamber of Summoning opens the second level of its map.
