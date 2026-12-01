@@ -950,6 +950,19 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         check("Blackrock Spire in a 5-player group is Lower Blackrock Spire", ns.CurrentInstanceKey() == "lbrs")
         GetInstanceInfo = function() return "Blackrock Spire", "raid", 9, "10 Player", 10, 0, false, 229 end
         check("Blackrock Spire as a raid is Upper Blackrock Spire", ns.CurrentInstanceKey() == "ubrs")
+        -- The tracker inside Blackrock Spire tracks the quests of both wings.
+        IsInInstance = function() return true, "party" end
+        GetInstanceInfo = function() return "Blackrock Spire", "party", 1, "Normal", 5, 0, false, 229 end
+        local realLog2 = { C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo, C_QuestLog.GetQuestObjectives, C_QuestLog.IsComplete }
+        C_QuestLog.GetNumQuestLogEntries = function() return 2 end
+        C_QuestLog.GetInfo = function(i) return ({ { questID = ns.DungeonQuests.lbrs[1], title = "Lower quest", level = 60 }, { questID = ns.DungeonQuests.ubrs[1], title = "Upper quest", level = 60 } })[i] end
+        C_QuestLog.GetQuestObjectives = function() return {} end
+        C_QuestLog.IsComplete = function() return false end
+        ns:UpdateDungeonTracker()
+        local titles = 0
+        for _, l in ipairs(BeestersDungeonMapsTracker.Lines) do if l:IsShown() and l.isTitle then titles = titles + 1 end end
+        check("in Blackrock Spire the tracker shows the quests of Lower and Upper", titles == 2)
+        C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo, C_QuestLog.GetQuestObjectives, C_QuestLog.IsComplete = realLog2[1], realLog2[2], realLog2[3], realLog2[4]
         check("Lower and Upper Blackrock Spire have their own bosses",
             ns.Bosses.lbrs and ns.Bosses.ubrs and ns.Bosses.lbrs[1][2] == "Highlord Omokk" and ns.Bosses.ubrs[1][2] == "Pyroguard Emberseer")
         -- Sunken Temple: the lower level only shows when picked, and then stays.

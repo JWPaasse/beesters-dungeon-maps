@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Inside Blackrock Spire the dungeon quest tracker shows your quests for both Lower and Upper Blackrock Spire, under "Blackrock Spire": the game doesn't always say which of the two you're doing. Clicking a quest opens the map of the wing it belongs to.
+- When the game doesn't say which wing you're in, the map opens the one you last picked yourself.
+
 ## 1.10.0
 
 - Quests that come in two versions you can only do one of (The Darkreaver Menace) show once: the one in your log or done, otherwise just one of them.

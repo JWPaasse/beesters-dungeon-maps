@@ -1475,6 +1475,9 @@ function ns:OpenDungeonMap(key, floor)
         if key == "dme" or key == "dmn" or key == "dmw" then
             ns.db.lastDireMaulWing = key
         end
+        if key == "lbrs" or key == "ubrs" then
+            ns.db.lastSpireWing = key
+        end
         current.key = key
         -- Inside this dungeon: the level you're on. Otherwise where a group starts.
         local inside = ns.CurrentInstanceKey and ns.CurrentInstanceKey() == key
@@ -1524,9 +1527,10 @@ local function CurrentInstanceKey()
     end
     -- Lower and Upper Blackrock Spire are one instance: Upper is the 10-player raid.
     if key == "lbrs" or key == "ubrs" then
+        -- When the game doesn't say: the wing you last opened yourself.
         local upper = instanceType == "raid" or (maxPlayers or 0) > 5
             or (type(name) == "string" and name:find("Upper") ~= nil)
-        key = upper and "ubrs" or "lbrs"
+        key = upper and "ubrs" or ns.db.lastSpireWing or "lbrs"
     end
     return key
 end

@@ -48,10 +48,17 @@ local COMPLETE = { 0.6, 0.6, 0.6 }
 local OPEN = { 0.8, 0.8, 0.8 }
 
 -- The quests in your log that belong to this dungeon: { {questID, title, ready}, ... }
+-- Lower and Upper Blackrock Spire are one instance: inside it, whichever you're doing, the
+-- quests of both are yours to track.
+local SHARED = { lbrs = { "lbrs", "ubrs" }, ubrs = { "lbrs", "ubrs" } }
+local SHARED_NAME = { lbrs = "Blackrock Spire", ubrs = "Blackrock Spire" }
+
 local function QuestsHere(key)
     local wanted = {}
-    for _, lists in ipairs({ ns.DungeonQuests, ns.DungeonLogOnlyQuests }) do
-        for _, id in ipairs(lists and lists[key] or {}) do wanted[id] = true end
+    for _, k in ipairs(SHARED[key] or { key }) do
+        for _, lists in ipairs({ ns.DungeonQuests, ns.DungeonLogOnlyQuests }) do
+            for _, id in ipairs(lists and lists[k] or {}) do wanted[id] = true end
+        end
     end
     local out = {}
     local n = C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetNumQuestLogEntries() or 0
@@ -280,7 +287,7 @@ function ns:UpdateDungeonTracker()
     -- A position saved by an older version may hang from the centre: hang it from the top.
     local point = tracker:GetPoint(1)
     if point ~= "TOPLEFT" and point ~= "TOPRIGHT" and point ~= "TOP" then AnchorByTop() end
-    tracker.Header.Text:SetText(ns.Instances[key] and ns.Instances[key].name or (QUESTS_LABEL or "Quests"))
+    tracker.Header.Text:SetText(SHARED_NAME[key] or (ns.Instances[key] and ns.Instances[key].name) or (QUESTS_LABEL or "Quests"))
     tracker.Content:SetShown(not ns.db.dungeonTrackerCollapsed)
     tracker.Header.Toggle:SetText(ns.db.dungeonTrackerCollapsed and "+" or "-")
     if ns.db.dungeonTrackerCollapsed then
@@ -337,6 +344,14 @@ end
 function ns:OpenTrackedQuest(questID)
     local key = ns.CurrentInstanceKey and ns.CurrentInstanceKey()
     if not key or InCombatLockdown() then return end
+    -- In Blackrock Spire: the map of the wing the quest belongs to.
+    for _, k in ipairs(SHARED[key] or {}) do
+        for _, lists in ipairs({ ns.DungeonQuests, ns.DungeonLogOnlyQuests }) do
+            for _, id in ipairs(lists and lists[k] or {}) do
+                if id == questID then key = k end
+            end
+        end
+    end
     if not WorldMapFrame:IsShown() and ToggleWorldMap then ToggleWorldMap() end
     C_Timer.After(0.1, function()
         if not ns:IsDungeonMapOpen() then ns:OpenDungeonMap(key) end
