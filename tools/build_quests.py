@@ -39,12 +39,12 @@ SPLIT_WINGS = {"lbrs": "lower-blackrock-spire", "ubrs": "upper-blackrock-spire"}
 # Quests that name no boss, by where they're done (classic quest guides): the worg pups, spider
 # eggs and Bijou in Lower; the Rookery eggs and Valthalak's summoning in Upper.
 SPLIT_QUESTS = {
-    "lbrs": ["Kibler's Exotic Pets", "Doomrigger's Clasp", "Delivery to Ridgewell", "The Darkstone Tablet",
+    "lbrs": ["Kibler's Exotic Pets", "Doomrigger's Clasp", "Delivery to Ridgewell",
              "En-Ay-Es-Tee-Why", "Mother's Milk", "Operative Bijou", "Bijou's Belongings",
              "Bijou's Reconnaissance Report", "Message to Maxwell", "General Drakkisath's Command",
              "Blackhand's Command", "Seal of Ascension", "Blood and Thunder", "The Final Tablets"],
     "ubrs": ["Egg Freezing", "Egg Collection", "The Matron Protectorate", "Mea Culpa, Lord Valthalak",
-             "Pip Quickwit, At Your Service!", "Oculus Illusions"],
+             "Pip Quickwit, At Your Service!", "Oculus Illusions", "The Darkstone Tablet"],
     "none": [],  # filed under Blackrock Spire, but not done there
 }
 SPLIT_WORDS = {"lbrs": ["lower blackrock spire", "lower blackrock"], "ubrs": ["upper blackrock spire", "upper blackrock"]}

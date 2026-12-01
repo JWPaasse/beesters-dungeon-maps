@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Darkstone Tablet is listed under Upper Blackrock Spire, where it's done.
 - Inside Blackrock Spire the dungeon quest tracker shows your quests for both Lower and Upper Blackrock Spire, under "Blackrock Spire": the game doesn't always say which of the two you're doing. Clicking a quest opens the map of the wing it belongs to.
 - When the game doesn't say which wing you're in, the map opens the one you last picked yourself.
 
