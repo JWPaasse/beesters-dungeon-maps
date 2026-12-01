@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dungeon Set 2 (Tier 0.5) quests only show in a dungeon when a boss there drops what the quest needs, or the quest has you kill or summon something there. A Dungeon Set 1 piece you bring along (the first step, An Earnest Proposition) drops from trash in several dungeons, so it no longer puts the quest in all of them.
 - The Darkstone Tablet is listed under Upper Blackrock Spire, where it's done.
 - Inside Blackrock Spire the dungeon quest tracker shows your quests for both Lower and Upper Blackrock Spire, under "Blackrock Spire": the game doesn't always say which of the two you're doing. Clicking a quest opens the map of the wing it belongs to.
 - When the game doesn't say which wing you're in, the map opens the one you last picked yourself.

@@ -189,6 +189,11 @@ SKIP_INSIDE = {"An Earnest Proposition", "Just Compensation", "Anthion's Parting
                "Saving the Best for Last", "The Instigator's Enchantment"}
 
 
+# Every boss's creatures (tools/boss_lists.json), for the Tier 0.5 rule below.
+BOSS_NPCS = {n for v in json.loads((ROOT / "tools" / "boss_lists.json").read_text(encoding="utf-8"))["journal"].values()
+             for _, npc_ids, _ in v for n in npc_ids}
+
+
 def find_inside_class_quests(quests_lua, npcs_lua, items_lua, objects_lua, area_to_key):
     """Class quests filed under a city or a zone whose work is done inside a dungeon: a creature
     that lives only in dungeons, an item only dungeon creatures or objects drop, or an object that
@@ -231,7 +236,16 @@ def find_inside_class_quests(quests_lua, npcs_lua, items_lua, objects_lua, area_
             # Sources without any known spawn (unused or Season of Discovery creatures) don't count.
             places = [p for p in (where_entity(*s) for s in sources) if p is not None]
             if places and all(places):
-                found |= set().union(*places)
+                where = set().union(*places)
+                # Tier 0.5: only an item a boss drops sends you to a dungeon. A Dungeon Set 1
+                # piece you bring along drops from trash in several of them: that sends you to
+                # none in particular.
+                # (Lower and Upper Blackrock Spire share one area: that counts as one place.)
+                place_count = len({("brs" if k in SPLIT_WINGS else k) for k in where})
+                if log_only_quest and (place_count > 1 or not all(
+                        tbl is npcs_lua and d in BOSS_NPCS for tbl, d, _ in sources)):
+                    continue
+                found |= where
         for key in found:
             (log_only if log_only_quest else out).setdefault(key, []).append(qid)
     return out, log_only
