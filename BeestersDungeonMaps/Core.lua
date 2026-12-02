@@ -76,6 +76,8 @@ function ns:InitSlashCommands()
         message = (message or ""):lower():match("^%s*(.-)%s*$")
         if message == "status" then
             PrintStatus()
+        elseif message == "models" then
+            ns:PrintModelNotes()
         elseif message == "mapdebug" then
             if ns.PrintMapDebug then ns:PrintMapDebug() end
         elseif message == "list" then
@@ -138,6 +140,7 @@ loader:SetScript("OnEvent", function(self, _, loadedName)
     ns:InitMinimap()
     ns:InitDungeonTracker()
     ns:InitDropTooltip()
+    ns:InitModelNotes()
 end)
 
 -- Item tooltips with the game's comparison tooltips ("Currently equipped"). Those hang off

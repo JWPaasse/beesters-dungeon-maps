@@ -1,0 +1,4 @@
+{
+ "_source": "Model files of bosses new in WoW Forever, noted in game when a player pulled the boss (the addon saves them as modelFiles in its settings, per encounter). [npcID] = model FileDataID.",
+ "files": {}
+}

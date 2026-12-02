@@ -22,5 +22,6 @@ DungeonMap.lua
 QuestPanel.lua
 Tracker.lua
 DropTooltip.lua
+ModelNotes.lua
 Minimap.lua
 Options.lua

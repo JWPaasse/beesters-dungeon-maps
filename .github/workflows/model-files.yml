@@ -1,0 +1,41 @@
+name: Boss pictures from model files
+
+# Turns the model files noted in game (tools/learned_model_files.json) into pictures for the
+# bosses new in WoW Forever, with the game's own tables, and commits them. It never publishes a
+# release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      show:
+        description: "Only show what these model file IDs lead to (space-separated); commits nothing"
+        required: false
+  push:
+    paths:
+      - "tools/learned_model_files.json"
+      - "tools/resolve_model_files.py"
+      - ".github/workflows/model-files.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Look up the pictures
+        run: python3 tools/resolve_model_files.py ${{ inputs.show }}
+      - name: Commit
+        if: ${{ !inputs.show }}
+        run: |
+          git add tools/learned_models.json BeestersDungeonMaps/Data/Bosses.lua
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Boss pictures from model files"
+          git pull --rebase
+          git push
