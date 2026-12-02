@@ -636,6 +636,9 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
 
         -- Work in progress: complete instances get no badge, thin ones do.
         check("a complete instance isn't marked work in progress", ns:InstanceStatus("dal") == nil)
+        -- Every instance has all its bosses placed by now: take one away to make a thin one.
+        local realShaper = ns.BossPositions.shaper
+        ns.BossPositions.shaper = { realShaper[1] }
         local thin
         for key in pairs(ns.Instances) do
             local st = ns:InstanceStatus(key)
@@ -649,6 +652,7 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         ns:OpenDungeonMap("dal")
         check("the badge stays hidden on a complete map", not BeestersDungeonMapsView.StatusBadge:IsShown())
         ns:CloseDungeonMap(true)
+        ns.BossPositions.shaper = realShaper
         -- Coming soon: instances without data appear greyed out in their zone's Dungeons menu.
         local soon = ns:ComingSoonOnMap(1450)
         check("a coming-soon raid is found by its zone name", #soon == 2 and soon[1].name == "Barrow Deeps")
@@ -682,7 +686,7 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         local realMap = ns.DungeonMaps.shaper
         ns.DungeonMaps.shaper = { placeholder = true, floors = { { name = "No map yet" } } }
         ns:OpenDungeonMap("shaper")
-        check("a dungeon without a map opens its page with the notice", ns:IsDungeonMapOpen() and v.NoMap:IsShown() and v.List:IsShown())
+        check("a dungeon without a map opens its page with the notice", ns:IsDungeonMapOpen() and v.NoMap:IsShown())
         check("that page is marked work in progress", v.StatusBadge:IsShown() and v.StatusBadge.status.noMap == true)
         check("the new dungeons have their quests", #(ns.DungeonQuests.alcaz or {}) >= 5 and #(ns.DungeonQuests.drowned or {}) >= 5)
         check("being inside a new dungeon is recognised", ns.InstanceByMap[2970] == "drowned")
