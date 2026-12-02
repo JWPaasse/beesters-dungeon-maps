@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pictures for the new Forever bosses, step one: when you pull a boss that has no picture yet, the addon notes which 3D model the game draws for it (`/bdm models` lists them). Send those in, and the boss gets its picture from the game's own tables.
 - Shaper's Terrace: King Op is listed as the rare he is (silver ring), and the ten bosses all have their place on the map.
 
 ## 1.10.1

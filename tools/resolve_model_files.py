@@ -7,8 +7,9 @@
 tools/learned_model_files.json holds, per boss creature, the model file the game drew when a
 player pulled it (the addon notes these as modelFiles in its settings). The WoW Forever client's
 own tables (CreatureModelData, CreatureDisplayInfo, via wago.tools) lead from that file to the
-creature display ID the addon needs for the picture. A model with several skins gets the first
-(lowest) display ID. Writes tools/learned_models.json and the pictures block in Data/Bosses.lua.
+creature display ID the addon needs for the picture. A model often has several skins; the newest
+(highest) display ID is taken, as the bosses new in Forever have new ones. "displays" in
+tools/learned_model_files.json picks one by hand where that guess is wrong. Writes tools/learned_models.json and the pictures block in Data/Bosses.lua.
 """
 import csv
 import io
@@ -61,12 +62,14 @@ def main():
             for m in sorted(models_of_file.get(file_id, ())):
                 print(f"  {name}: CreatureModelData {m} -> displays {sorted(displays_of_model.get(m, []))}")
         return
-    learned = {}
+    learned = dict(json.loads(FILES.read_text(encoding="utf-8")).get("displays", {}))
     for npc, file_id in wanted.items():
+        if npc in learned:
+            continue
         ids = sorted(d for m in models_of_file.get(int(file_id), ()) for d in displays_of_model.get(m, ()) if d)
         print(f"  {npc}: model file {file_id} -> displays {ids[:8]}{' ...' if len(ids) > 8 else ''}")
         if ids:
-            learned[npc] = ids[0]
+            learned[npc] = ids[-1]
     LEARNED.write_text(json.dumps({"_source": f"Display IDs for the model files noted in game (tools/learned_model_files.json), "
                                               f"from the WoW Forever client's CreatureModelData and CreatureDisplayInfo, build {build} (wago.tools).",
                                    "models": learned}, indent=1) + "\n", encoding="utf-8")
