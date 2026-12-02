@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Shaper's Terrace: King Op is no longer listed as a boss, and the other ten bosses all have their place on the map.
+
 ## 1.10.1
 
 - The dungeon quest tracker really grows downwards now. The game kept its own copy of the tracker's position, anchored at its middle, and put the tracker back by that copy on every login; the addon now keeps the position to itself.

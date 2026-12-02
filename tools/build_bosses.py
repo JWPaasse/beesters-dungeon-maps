@@ -290,6 +290,9 @@ def main():
                 continue
             if wing and norm(row["Name_lang"]) not in wing:
                 continue
+            # Encounters the game lists that aren't bosses players fight there (King Op).
+            if norm(row["Name_lang"]) in {norm(n) for n in info.get("notBosses", [])}:
+                continue
             if norm(row["Name_lang"]) in seen:
                 continue
             seen.add(norm(row["Name_lang"]))
