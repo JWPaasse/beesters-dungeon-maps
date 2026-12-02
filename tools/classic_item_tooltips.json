@@ -8911,6 +8911,28 @@
 "|cff1eff00Equip: (effect not listed here)|r",
 "|cff808080Classic values; WoW Forever may differ.|r"
 ],
+"22301": [
+"|cff0070ddIronweave Robe|r",
+"Binds when picked up",
+"Chest\tCloth",
+"219 Armor",
+"+24 Stamina",
+"+15 Intellect",
+"Durability 80 / 80",
+"Requires Level 58",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22302": [
+"|cff0070ddIronweave Cowl|r",
+"Binds when picked up",
+"Head\tCloth",
+"203 Armor",
+"+24 Stamina",
+"+15 Intellect",
+"Durability 50 / 50",
+"Requires Level 58",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
 "22303": [
 "|cff0070ddIronweave Pants|r",
 "Binds when picked up",
@@ -9073,6 +9095,84 @@
 "+13 Stamina",
 "Durability 100 / 100",
 "Requires Level 57",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22335": [
+"|cff0070ddLord Valthalak's Staff of Command|r",
+"Binds when picked up",
+"Two-Hand\tStaff",
+"90 - 136 Damage\tSpeed 2.10",
+"(53.8 damage per second)",
+"+11 Stamina",
+"+10 Intellect",
+"Durability 100 / 100",
+"Requires Level 58",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22336": [
+"|cff0070ddDraconian Aegis of the Legion|r",
+"Binds when picked up",
+"Off Hand\tShield",
+"2153 Armor",
+"+7 Stamina",
+"Durability 100 / 100",
+"Requires Level 58",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22337": [
+"|cff0070ddShroud of Domination|r",
+"Binds when picked up",
+"Back\tCloth",
+"45 Armor",
+"+7 Stamina",
+"+17 Strength",
+"Requires Level 58",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22339": [
+"|cff0070ddRune Band of Wizardry|r",
+"Binds when picked up",
+"Finger",
+"+7 Stamina",
+"Requires Level 58",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22340": [
+"|cff0070ddPendant of Celerity|r",
+"Binds when picked up",
+"Neck",
+"+15 Agility",
+"Requires Level 58",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22342": [
+"|cff0070ddLeggings of Torment|r",
+"Binds when picked up",
+"Legs\tCloth",
+"78 Armor",
+"+16 Stamina",
+"+16 Intellect",
+"Durability 65 / 65",
+"Requires Level 58",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"22343": [
+"|cff0070ddHandguards of Savagery|r",
+"Binds when picked up",
+"Hands\tMail",
+"231 Armor",
+"+10 Stamina",
+"+9 Intellect",
+"Durability 40 / 40",
+"Requires Level 58",
 "|cff1eff00Equip: (effect not listed here)|r",
 "|cff808080Classic values; WoW Forever may differ.|r"
 ],

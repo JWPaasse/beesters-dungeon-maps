@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.1
 
 - The dungeon quest tracker really grows downwards now. The game kept its own copy of the tracker's position, anchored at its middle, and put the tracker back by that copy on every login; the addon now keeps the position to itself.
 - Dungeon Set 2 (Tier 0.5) quests only show in a dungeon when a boss there drops what the quest needs, or the quest has you kill or summon something there. A Dungeon Set 1 piece you bring along (the first step, An Earnest Proposition) drops from trash in several dungeons, so it no longer puts the quest in all of them.
