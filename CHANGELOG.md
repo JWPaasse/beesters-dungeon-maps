@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Shaper's Terrace: King Op is no longer listed as a boss, and the other ten bosses all have their place on the map.
+- Shaper's Terrace: King Op is listed as the rare he is (silver ring), and the ten bosses all have their place on the map.
 
 ## 1.10.1
 

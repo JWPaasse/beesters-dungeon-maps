@@ -103,7 +103,7 @@ def with_journal(bosses, npcs):
             result.setdefault(key, []).append((match[0] if match else 0, name, nid, note))
     for key, entries in bosses.items():
         if key not in covered:
-            result[key] = [(e, n, nid, "") for e, n, nid, *_ in entries]
+            result[key] = [(e, n, nid, rest[0] if rest else "") for e, n, nid, *rest in entries]
     # The Dungeon Set 2 bosses (only there when summoned) go after the dungeon's own bosses.
     for key in result:
         result[key].sort(key=lambda b: b[3] == SET_NOTE)
@@ -290,9 +290,6 @@ def main():
                 continue
             if wing and norm(row["Name_lang"]) not in wing:
                 continue
-            # Encounters the game lists that aren't bosses players fight there (King Op).
-            if norm(row["Name_lang"]) in {norm(n) for n in info.get("notBosses", [])}:
-                continue
             if norm(row["Name_lang"]) in seen:
                 continue
             seen.add(norm(row["Name_lang"]))
@@ -308,7 +305,9 @@ def main():
             name = row["Name_lang"]
             if nid is not None and norm(name) in aliases:
                 name = npcs[nid][N_NAME]
-            entries.append((int(row["ID"]), name, nid))
+            # Rares the game lists among the encounters (instances.json, "rares"): King Op.
+            note = "Rare" if norm(row["Name_lang"]) in {norm(n) for n in info.get("rares", [])} else ""
+            entries.append((int(row["ID"]), name, nid, note))
         bosses[info["key"]] = entries
 
     bosses = with_journal(bosses, npcs)
