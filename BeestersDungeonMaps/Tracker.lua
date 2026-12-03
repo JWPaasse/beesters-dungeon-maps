@@ -220,7 +220,7 @@ local function StopDrag()
     tracker:StopMovingOrSizing()
     -- The addon keeps the position itself. Left to the game, it would put the tracker back by its
     -- own saved anchor on the next login, and that can be the middle again.
-    if tracker.SetUserPlaced then tracker:SetUserPlaced(false) end
+    if tracker.SetUserPlaced then pcall(tracker.SetUserPlaced, tracker, false) end
     tracker:SetScript("OnUpdate", nil)
     AnchorByTop()
     PlaceItemButtons()
@@ -369,8 +369,9 @@ local function CreateTracker()
     tracker:SetSize(WIDTH, 40)
     tracker:SetFrameStrata("LOW")
     tracker:SetClampedToScreen(true)
-    if tracker.SetUserPlaced then tracker:SetUserPlaced(false) end
     tracker:SetMovable(true)
+    -- (Only a movable frame takes this, so after SetMovable.)
+    if tracker.SetUserPlaced then pcall(tracker.SetUserPlaced, tracker, false) end
     local pos = ns.db.dungeonTrackerPos
     if pos then
         tracker:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4])
