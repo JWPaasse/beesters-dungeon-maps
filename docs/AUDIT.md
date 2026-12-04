@@ -25,9 +25,9 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Razorfen Kraul | 8/8 | 0/8 | 0 | 24 | 7 |
 | Ruins of Lordaeron | 6/6 | 0/6 | 0 | 18 | 18 |
 | Scarlet Monastery | 7/10 | 0/10 | 0 | 35 | 7 |
-| Scholomance | 12/15 | 0/15 | 1 | 241 | 4 |
+| Scholomance | 15/15 | 0/15 | 1 | 241 | 4 |
 | Shadowfang Keep | 10/10 | 0/10 | 0 | 35 | 7 |
-| Shaper's Terrace | 10/11 | 0/11 | 1 | 32 | 29 |
+| Shaper's Terrace | 11/11 | 0/11 | 1 | 32 | 29 |
 | Stratholme | 16/18 | 0/18 | 0 | 131 | 9 |
 | Sunken Temple | 6/7 | 0/7 | 3 | 20 | 1 |
 | The Deadmines | 8/8 | 0/8 | 0 | 35 | 5 |
@@ -36,7 +36,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 230/246 | 0/246 | 8 | 1265 | 247 |
+| **All** | 234/246 | 0/246 | 8 | 1265 | 247 |
 
 ## Alcaz Prison
 
@@ -283,8 +283,8 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Blood Steward of Kirtonos | **no** | — |  | 0 | 0 |
-| Kirtonos the Herald | **no** | — |  | 9 | 0 |
+| Blood Steward of Kirtonos | yes | placed in game |  | 0 | 0 |
+| Kirtonos the Herald | yes | placed in game |  | 9 | 0 |
 | Jandice Barov | yes | spawn point |  | 8 | 0 |
 | Rattlegore | yes | spawn point |  | 7 | 0 |
 | Marduk Blackpool | yes | spawn point |  | 2 (+2 unknown) | 2 |
@@ -297,7 +297,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Lord Alexei Barov | yes | spawn point |  | 27 | 0 |
 | Lady Illucia Barov | yes | spawn point |  | 28 | 0 |
 | Darkmaster Gandling | yes | placed in game |  | 19 | 0 |
-| Kormok | **no** | — |  | 5 | 0 |
+| Kormok | yes | placed in game |  | 5 | 0 |
 
 ## Shadowfang Keep
 
@@ -324,7 +324,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Venomridge | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Direhorn Matriarch | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Cinder | yes | placed in game |  | 0 (+2 unknown) | 2 |
-| King Op | **no** | — |  | 0 (+2 unknown) | 2 |
+| King Op | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Snowtalon | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Bolt | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Vitrix | yes | placed in game |  | 0 (+6 unknown) | 6 |
