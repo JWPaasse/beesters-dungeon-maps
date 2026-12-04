@@ -27,7 +27,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Scarlet Monastery | 7/10 | 0/10 | 0 | 35 | 7 |
 | Scholomance | 12/15 | 0/15 | 1 | 241 | 4 |
 | Shadowfang Keep | 10/10 | 0/10 | 0 | 35 | 7 |
-| Shaper's Terrace | 0/11 | 0/11 | 1 | 32 | 29 |
+| Shaper's Terrace | 10/11 | 0/11 | 1 | 32 | 29 |
 | Stratholme | 16/18 | 0/18 | 0 | 131 | 9 |
 | Sunken Temple | 6/7 | 0/7 | 3 | 20 | 1 |
 | The Deadmines | 8/8 | 0/8 | 0 | 35 | 5 |
@@ -36,7 +36,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 220/246 | 0/246 | 8 | 1265 | 247 |
+| **All** | 230/246 | 0/246 | 8 | 1265 | 247 |
 
 ## Alcaz Prison
 
@@ -318,17 +318,17 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Titanosaur | **no** | — |  | 0 (+3 unknown) | 3 |
-| Ravasaur Hunters | **no** | — |  | 0 | 0 |
-| Thunderhoof | **no** | — |  | 0 (+3 unknown) | 3 |
-| Venomridge | **no** | — |  | 0 (+3 unknown) | 3 |
-| Direhorn Matriarch | **no** | — |  | 0 (+3 unknown) | 3 |
-| Cinder | **no** | — |  | 0 (+2 unknown) | 2 |
+| Titanosaur | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Ravasaur Hunters | yes | placed in game |  | 0 | 0 |
+| Thunderhoof | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Venomridge | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Direhorn Matriarch | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Cinder | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | King Op | **no** | — |  | 0 (+2 unknown) | 2 |
-| Snowtalon | **no** | — |  | 0 (+2 unknown) | 2 |
-| Bolt | **no** | — |  | 0 (+2 unknown) | 2 |
-| Vitrix | **no** | — |  | 0 (+6 unknown) | 6 |
-| Nanaya | **no** | — |  | 0 (+6 unknown) | 3 |
+| Snowtalon | yes | placed in game |  | 0 (+2 unknown) | 2 |
+| Bolt | yes | placed in game |  | 0 (+2 unknown) | 2 |
+| Vitrix | yes | placed in game |  | 0 (+6 unknown) | 6 |
+| Nanaya | yes | placed in game |  | 0 (+6 unknown) | 3 |
 
 ## Stratholme
 
