@@ -44,7 +44,7 @@ SPLIT_QUESTS = {
              "Bijou's Reconnaissance Report", "Message to Maxwell", "General Drakkisath's Command",
              "Blackhand's Command", "Seal of Ascension", "Blood and Thunder", "The Final Tablets"],
     "ubrs": ["Egg Freezing", "Egg Collection", "The Matron Protectorate", "Mea Culpa, Lord Valthalak",
-             "Pip Quickwit, At Your Service!", "Oculus Illusions", "The Darkstone Tablet"],
+             "Pip Quickwit, At Your Service!", "Oculus Illusions", "The Darkstone Tablet", "Hot Fiery Death"],
     "none": [],  # filed under Blackrock Spire, but not done there
 }
 SPLIT_WORDS = {"lbrs": ["lower blackrock spire", "lower blackrock"], "ubrs": ["upper blackrock spire", "upper blackrock"]}
@@ -217,6 +217,23 @@ def find_inside_class_quests(quests_lua, npcs_lua, items_lua, objects_lua, area_
             continue
         log_only_quest = entity[Q_NAME] in SKIP_INSIDE
         if not entity[Q_CLASSES] and not log_only_quest:
+            # Any quest: an item it needs that only a dungeon boss drops (the Felvine Shard from
+            # Alzzin the Wildshaper, for Shards of the Felvine), even when the quest asks for
+            # something you make from it.
+            for item_id in ids(entity[Q_REQ_SOURCE_ITEMS] and to_py(entity[Q_REQ_SOURCE_ITEMS])):
+                it = items_lua[item_id]
+                if it is None:
+                    continue
+                npc_src = ids(to_py(it[I_NPC_DROPS]))
+                obj_src = ids(to_py(it[I_OBJECT_DROPS]))
+                # Dropped by bosses only, or found in an object (the shard Alzzin leaves behind).
+                if not (npc_src or obj_src) or len(npc_src) + len(obj_src) > 3 or any(d not in BOSS_NPCS for d in npc_src):
+                    continue
+                places = [where_entity(npcs_lua, d, N_SPAWNS) for d in npc_src] \
+                    + [where_entity(objects_lua, d, O_SPAWNS) for d in obj_src]
+                if all(places):
+                    for key in set().union(*places):
+                        out.setdefault(key, []).append(qid)
             continue
         q = to_py(entity)
         objectives = field(q, Q_OBJECTIVES) or []
@@ -365,7 +382,10 @@ def main():
                 dungeon_quests[key].append(qid)
             core.add(qid)
     inside, log_only = find_inside_class_quests(quests_lua, npcs_lua, items_lua, objects_lua, area_to_key)
-    for key, qids in list(found_quests.items()) + list(inside.items()):
+    # Quests added by hand (instances.json, "extraQuests"): ones the data can't tie to the
+    # dungeon, like Shards of the Felvine (its shard lies in an object Alzzin leaves behind).
+    extra = {info["key"]: info.get("extraQuests", []) for info in curated.values() if info.get("extraQuests")}
+    for key, qids in list(found_quests.items()) + list(inside.items()) + list(extra.items()):
         for qid in qids:
             if qid not in dungeon_quests[key]:
                 dungeon_quests[key].append(qid)

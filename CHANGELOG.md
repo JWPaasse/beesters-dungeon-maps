@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dire Maul East lists Shards of the Felvine (the Felvine Shard Alzzin the Wildshaper leaves behind). Upper Blackrock Spire lists Hot Fiery Death.
 - Dire Maul East: Pusillin's boss pin is where you fight him now. A small pin with a speech bubble marks where you find him first and talk to him, before he runs off.
 - Scholomance: Kirtonos the Herald, Kormok and the Blood Steward of Kirtonos have their place on the map. Shaper's Terrace: so does King Op.
 
