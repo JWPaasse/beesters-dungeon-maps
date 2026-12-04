@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.2
 
 - Fixed an error on every login ("SetUserPlaced(): Frame is not movable") that came with 1.10.1. It also stopped the quest tracker and the item tooltips from starting.
 - Pictures for the new Forever bosses, step one: when you pull a boss that has no picture yet, the addon notes which 3D model the game draws for it (`/bdm models` lists them). Send those in, and the boss gets its picture from the game's own tables.
