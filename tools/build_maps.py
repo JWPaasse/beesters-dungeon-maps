@@ -94,7 +94,12 @@ def main():
         known |= {(b[0].split("|")[0], b[1]) for b in journal if b[1]}
         for b in json.loads(extra_file.read_text(encoding="utf-8"))["bosses"]:
             dungeon = b[0].split("|")[0]
-            if (dungeon, norm(b[2])) not in known and (dungeon, b[1]) not in known:
+            if extra == "placed_positions.json":
+                # Placed by hand in game: wins over the journal (Pusillin: where you fight him,
+                # not where he stands before he runs off).
+                journal[:] = [j for j in journal if not (j[0].split("|")[0] == dungeon and norm(j[2]) == norm(b[2]))]
+                journal.append(b)
+            elif (dungeon, norm(b[2])) not in known and (dungeon, b[1]) not in known:
                 journal.append(b)
     santiago = build_santiago()
     extra = {}
@@ -158,6 +163,18 @@ def main():
             tex = f"Interface\\\\AddOns\\\\BeestersDungeonMaps\\\\Media\\\\Maps\\\\{key}{n}"
             parts.append(f'{{ texture = "{tex}", name = {lua_str(name)} }}')
         lines.append(f'    [{lua_str(key)}] = {{ floors = {{ {", ".join(parts)} }}, artist = "Santiago Reyes" }},')
+    lines.append("}")
+    lines.append("")
+    # Where a boss starts out before you fight it elsewhere (tools/placed_positions.json, "starts").
+    starts = json.loads((ROOT / "tools" / "placed_positions.json").read_text(encoding="utf-8")).get("starts", [])
+    lines.append("-- [instanceKey] = { { floor, x, y, name, text }, ... }: where a boss starts before you fight it elsewhere")
+    lines.append("ns.BossStarts = {")
+    start_by_key = {}
+    for floor_key, name, x, y, text in starts:
+        for key, floor in floor_owner.get(floor_key, []):
+            start_by_key.setdefault(key, []).append(f"{{{floor},{x},{y},{lua_str(name)},{lua_str(text)}}}")
+    for key in sorted(start_by_key):
+        lines.append(f"    [{lua_str(key)}] = {{ {', '.join(start_by_key[key])} }},")
     lines.append("}")
     lines.append("")
     lines.append("-- [instanceKey] = { { floor, x, y, encounterID, name }, ... }")

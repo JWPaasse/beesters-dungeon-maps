@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Dire Maul East: Pusillin's boss pin is where you fight him now. A small pin with a speech bubble marks where you find him first and talk to him, before he runs off.
+- Scholomance: Kirtonos the Herald, Kormok and the Blood Steward of Kirtonos have their place on the map. Shaper's Terrace: so does King Op.
+
 ## 1.10.2
 
 - Fixed an error on every login ("SetUserPlaced(): Frame is not movable") that came with 1.10.1. It also stopped the quest tracker and the item tooltips from starting.

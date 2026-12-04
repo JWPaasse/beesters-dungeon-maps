@@ -469,6 +469,50 @@
    "Bolt",
    0.44,
    0.68
+  ],
+  [
+   "scholo|1",
+   0,
+   "Blood Steward of Kirtonos",
+   0.828,
+   0.562
+  ],
+  [
+   "scholo|4",
+   3055,
+   "Kormok",
+   0.405,
+   0.782
+  ],
+  [
+   "scholo|2",
+   2805,
+   "Kirtonos the Herald",
+   0.495,
+   0.106
+  ],
+  [
+   "shaper|1",
+   3504,
+   "King Op",
+   0.914,
+   0.802
+  ],
+  [
+   "diremaul|5",
+   2792,
+   "Pusillin",
+   0.754,
+   0.445
+  ]
+ ],
+ "starts": [
+  [
+   "diremaul|5",
+   "Pusillin",
+   0.122,
+   0.31,
+   "Talk to him here; he runs off, and you fight him where his boss pin is."
   ]
  ]
 }

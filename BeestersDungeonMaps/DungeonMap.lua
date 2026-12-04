@@ -992,6 +992,56 @@ local function Layout()
             spot:SetPoint("CENTER", view.Art, "TOPLEFT", spot.x * artW, -spot.y * artH)
         end
     end
+    for _, start in ipairs(rawget(view, "StartPins") or {}) do
+        if start:IsShown() then
+            start:ClearAllPoints()
+            start:SetPoint("CENTER", view.Art, "TOPLEFT", start.x * artW, -start.y * artH)
+        end
+    end
+end
+
+----------------------------------------------------------------------
+-- Where a boss starts before you fight it elsewhere (Pusillin, who runs off when you talk to
+-- him): a small pin with a speech bubble, apart from the boss pins (ns.BossStarts).
+----------------------------------------------------------------------
+local START_SIZE = 18
+
+local function CreateStartPin(parent)
+    local pin = CreateFrame("Frame", nil, parent)
+    pin:SetSize(START_SIZE, START_SIZE)
+    pin:SetFrameLevel(parent:GetFrameLevel() + 4)
+    pin.Disc = pin:CreateTexture(nil, "BACKGROUND")
+    pin.Disc:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
+    pin.Disc:SetVertexColor(0.05, 0.04, 0.03, 0.9)
+    pin.Disc:SetAllPoints()
+    pin.Icon = pin:CreateTexture(nil, "ARTWORK")
+    pin.Icon:SetTexture("Interface\\GossipFrame\\GossipGossipIcon")
+    pin.Icon:SetPoint("CENTER")
+    pin.Icon:SetSize(START_SIZE - 6, START_SIZE - 6)
+    pin:EnableMouse(true)
+    pin:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(self.name or "", 1, 0.82, 0)
+        if self.text then GameTooltip:AddLine(self.text, 1, 1, 1, true) end
+        GameTooltip:Show()
+    end)
+    pin:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return pin
+end
+
+function ns:DrawBossStarts(key, floor)
+    view.StartPins = rawget(view, "StartPins") or {}
+    local used = 0
+    for _, s in ipairs(ns.BossStarts and ns.BossStarts[key] or {}) do
+        if s[1] == floor then
+            used = used + 1
+            local pin = view.StartPins[used] or CreateStartPin(view.Art)
+            view.StartPins[used] = pin
+            pin.x, pin.y, pin.name, pin.text = s[2], s[3], s[4], s[5]
+            pin:Show()
+        end
+    end
+    for i = used + 1, #view.StartPins do view.StartPins[i]:Hide() end
 end
 
 ----------------------------------------------------------------------
@@ -1153,6 +1203,7 @@ function ShowFloor(index)
     end
     for i = pinIndex + 1, #view.BossButtons do view.BossButtons[i]:Hide() end
     for i = rowIndex + 1, #view.ListRows do view.ListRows[i]:Hide() end
+    ns:DrawBossStarts(current.key, index)
     ns:DrawQuestTargets()
     view.List:SetShown(rowIndex > 0)
     if rowIndex > 0 then

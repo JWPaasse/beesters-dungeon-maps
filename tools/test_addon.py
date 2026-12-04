@@ -340,7 +340,9 @@ def main():
             and ns.ItemTypeText(1002) == "Trinket" and ns.ItemTypeText(1004) == nil)
         check("loot shows only Uncommon or better", not lowQuality)
         ns:OpenDungeonMap("scholo")
-        check("Scholomance opens on a floor with bosses, not its empty entrance level", ns:CurrentDungeonFloor() ~= 1)
+        local scholoCounts = 0
+        for _, b in ipairs(view.BossButtons) do if b:IsShown() then scholoCounts = scholoCounts + 1 end end
+        check("Scholomance opens on a floor with bosses", scholoCounts > 0)
         ns:CloseDungeonMap(true)
         local function contains(list, x) for _, v in ipairs(list or {}) do if v == x then return true end end end
         check("Charlga Razorflank's loot has the Pronged Reaver", contains(ns.BossLoot[4421], 6692))
@@ -397,9 +399,13 @@ def main():
             table.concat(order, " ") == "gear:30 gear:43 gear:22 gear:42 recipe:38 recipe:34 other:15 other:27")
 
         -- Placing a boss yourself: shift-drag a listed boss onto the map (on the empty floor 1).
-        ns:OpenDungeonMap("scholo", 1)
-        local row = view.ListRows[1]
+        -- (Upper Blackrock Spire: Lord Valthalak has no place yet.)
+        ns:OpenDungeonMap("ubrs", 1)
+        local row
+        for _, r in ipairs(view.ListRows) do if r:IsShown() and r.boss and not row then row = r end end
         local placedName = row.boss.name
+        local pinsBefore = 0
+        for _, b in ipairs(view.BossButtons) do if b:IsShown() then pinsBefore = pinsBefore + 1 end end
         view.Art.GetRect = function() return 100, 100, 600, 400 end
         view.Art.GetEffectiveScale = function() return 1 end
         shiftDown = true
@@ -425,12 +431,14 @@ function UnitName() return "Beester" end
 function UnitRace() return "Orc" end
 function UnitSex() return 2 end
 function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
-        local placed = ns.db.bossPositions and ns.db.bossPositions.scholo and ns.db.bossPositions.scholo[placedName]
+        local placed = ns.db.bossPositions and ns.db.bossPositions.ubrs and ns.db.bossPositions.ubrs[placedName]
         check("shift-dragging a listed boss onto the map places it", placed and placed[1] == 1
             and math.abs(placed[2] - 0.583) < 0.01 and math.abs(placed[3] - 0.625) < 0.01)
         local shownPins = 0
         for _, b in ipairs(view.BossButtons) do if b:IsShown() then shownPins = shownPins + 1 end end
-        check("the placed boss now shows as a pin", shownPins == 1)
+        check("the placed boss now shows as a pin", shownPins == pinsBefore + 1)
+        ns.db.bossPositions.ubrs = nil
+        ns.db.lastSpireWing = nil
         ns:OpenDungeonMap("rfc")
         local rfcPins = 0
         for _, b in ipairs(view.BossButtons) do if b:IsShown() then rfcPins = rfcPins + 1 end end
@@ -923,6 +931,11 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         subzone = "Ironclad Cove"
         ns:OpenDungeonMap("dm")
         check("Deadmines: Ironclad Cove opens the second map", ns:CurrentDungeonFloor() == 2)
+        ns:CloseDungeonMap(true)
+        -- Pusillin: his boss pin where you fight him, a small pin where you talk to him first.
+        ns:OpenDungeonMap("dme", 1)
+        local startPin = rawget(BeestersDungeonMapsView, "StartPins") and BeestersDungeonMapsView.StartPins[1]
+        check("Pusillin has a small pin where you talk to him", startPin and startPin:IsShown() and startPin.name == "Pusillin")
         ns:CloseDungeonMap(true)
         -- The Dungeon Set 2 bosses are kept apart: last in the list, not in the boss counts.
         local ubrsList = ns.Bosses.ubrs
