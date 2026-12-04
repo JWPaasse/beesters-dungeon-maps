@@ -1,6 +1,16 @@
 {
 "_source": "CMaNGOS Classic-DB item_template (GPL-3.0) and the WoW Forever client's ItemSparse table",
 "items": {
+"414": [
+"Dalaran Sharp",
+1,
+0
+],
+"422": [
+"Dwarven Mild",
+1,
+0
+],
 "872": [
 "Rockslicer",
 2,
@@ -26,6 +36,16 @@
 3,
 1
 ],
+"1179": [
+"Ice Cold Milk",
+1,
+0
+],
+"1205": [
+"Melon Juice",
+1,
+0
+],
 "1292": [
 "Butcher's Cleaver",
 3,
@@ -38,6 +58,11 @@
 ],
 "1470": [
 "Murloc Skin Bag",
+1,
+0
+],
+"1645": [
+"Moonberry Juice",
 1,
 0
 ],
@@ -166,6 +191,11 @@
 1,
 0
 ],
+"3927": [
+"Fine Aged Cheddar",
+1,
+0
+],
 "4062": [
 "Imperial Leather Pants",
 2,
@@ -199,6 +229,21 @@
 "4413": [
 "Schematic: Discombobulator Ray",
 2,
+0
+],
+"4537": [
+"Tel'Abim Banana",
+1,
+0
+],
+"4538": [
+"Snapvine Watermelon",
+1,
+0
+],
+"4539": [
+"Goldenbark Apple",
+1,
 0
 ],
 "4595": [
@@ -880,6 +925,16 @@
 "Gahz'rilla's Electrified Scale",
 1,
 4
+],
+"8766": [
+"Morning Glory Dew",
+1,
+0
+],
+"8932": [
+"Alterac Swiss",
+1,
+0
 ],
 "9234": [
 "Tiara of the Deep",
