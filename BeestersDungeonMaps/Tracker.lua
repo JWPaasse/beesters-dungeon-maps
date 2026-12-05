@@ -355,12 +355,12 @@ function ns:OpenTrackedQuest(questID)
             end
         end
     end
-    if not WorldMapFrame:IsShown() and ToggleWorldMap then ToggleWorldMap() end
-    C_Timer.After(0.1, function()
-        if not ns:IsDungeonMapOpen() then ns:OpenDungeonMap(key) end
-        C_Timer.After(0.1, function()
-            if ns.ShowQuestDetail then pcall(ns.ShowQuestDetail, questID) end
-        end)
+    -- Opened the way the game itself does it (C_Map.OpenWorldMap, inside OpenDungeonMap). Opening
+    -- the map from addon code (ToggleWorldMap) taints the game's window manager: the next time you
+    -- open the map yourself, the game's own map code is blocked (the READ emote, and more).
+    if not ns:IsDungeonMapOpen() then ns:OpenDungeonMap(key) end
+    C_Timer.After(0.2, function()
+        if ns.ShowQuestDetail then pcall(ns.ShowQuestDetail, questID) end
     end)
 end
 

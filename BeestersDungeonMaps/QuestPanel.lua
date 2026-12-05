@@ -1857,7 +1857,8 @@ local function ShowQuestReference(id)
     local q = Q(id)
     if not (q and ItemRefTooltip) then return false end
     if not ItemRefTooltip:IsShown() then lastShown = nil end
-    ShowUIPanel(ItemRefTooltip)
+    -- Shown directly: ShowUIPanel from an addon taints the game's window manager.
+    ItemRefTooltip:Show()
     ItemRefTooltip:SetOwner(UIParent, "ANCHOR_PRESERVE")
     ItemRefTooltip:ClearLines()
     ItemRefTooltip:AddLine(q[F.NAME], NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b, true)

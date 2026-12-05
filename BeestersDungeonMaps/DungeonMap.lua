@@ -1495,10 +1495,12 @@ function ns:GoToMap(mapID, after, keepQuests)
     C_Timer.After(0, function()
         if pendingMap ~= p then return end
         if not OnTarget(mapID) and not InCombatLockdown() then
-            if not WorldMapFrame:IsShown() then ShowUIPanel(WorldMapFrame) end
-            if mapID and WorldMapFrame:GetMapID() ~= mapID then WorldMapFrame:SetMapID(mapID) end
+            -- Never ShowUIPanel or WorldMapFrame:SetMapID here: from an addon both taint the map,
+            -- and the next time you open it yourself the game's own map code is blocked (the
+            -- READ emote in a battleground, quest pins in combat). Without the switch, the
+            -- dungeon map simply opens over whatever map is showing.
         end
-        if pendingMap == p and OnTarget(mapID) then FinishPending(p) end
+        if pendingMap == p and (OnTarget(mapID) or WorldMapFrame:IsShown()) then FinishPending(p) end
         pendingMap = nil
     end)
 end
