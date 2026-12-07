@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.4
 
 - Fixed "Beester's Dungeon Maps tried to call the protected function PerformEmote()" when opening the map (seen in Alterac Valley). A few things the addon did opened the map or a tooltip through the game's window manager from addon code (clicking a quest in the dungeon tracker, a quest link in chat, a rare fallback when switching maps). That left a mark on the game's own map code, so later the game blocked its own map-reading emote. The addon now only asks the game to open the map the way the game does it.
 
