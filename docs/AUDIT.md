@@ -19,7 +19,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Krol'dok Stronghold | 6/6 | 0/6 | 0 | 22 | 19 |
 | Lower Blackrock Spire | 13/14 | 0/14 | 0 | 63 | 1 |
 | Maraudon | 9/9 | 0/9 | 0 | 29 | 1 |
-| Onyxia's Lair | 1/1 | 0/1 | 0 | 20 | 0 |
+| Onyxia's Lair | 1/1 | 0/1 | 0 | 23 | 3 |
 | Ragefire Chasm | 4/4 | 0/4 | 0 | 15 | 6 |
 | Razorfen Downs | 6/6 | 0/6 | 0 | 21 | 3 |
 | Razorfen Kraul | 8/8 | 0/8 | 0 | 24 | 7 |
@@ -36,7 +36,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 234/246 | 0/246 | 8 | 1265 | 247 |
+| **All** | 234/246 | 0/246 | 8 | 1268 | 250 |
 
 ## Alcaz Prison
 
@@ -218,7 +218,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Onyxia | yes | journal |  | 20 | 0 |
+| Onyxia | yes | journal |  | 20 (+3 unknown) | 3 |
 
 ## Ragefire Chasm
 
