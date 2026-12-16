@@ -33,7 +33,10 @@ O_NAME, O_SPAWNS = 1, 4
 I_NAME, I_NPC_DROPS, I_OBJECT_DROPS, I_START_QUEST, I_QUEST_REWARDS = 1, 2, 3, 5, 6
 
 # Dire Maul quests are filed under the whole of Dire Maul (2557), not a wing.
-EXTRA_QUEST_AREAS = {"dme": [2557], "dmn": [2557], "dmw": [2557]}
+EXTRA_QUEST_AREAS = {"dme": [2557], "dmn": [2557], "dmw": [2557],
+                     # QuestieDB files the Ruins of Lordaeron quests under the outdoor subzone of
+                     # that name (153) since December 2026; only these quests use it.
+                     "rol": [153]}
 # Wings with one quest area between them, split by their bosses (tools/boss_lists.json) and names.
 SPLIT_WINGS = {"lbrs": "lower-blackrock-spire", "ubrs": "upper-blackrock-spire"}
 # Quests that name no boss, by where they're done (classic quest guides): the worg pups, spider
