@@ -1,5 +1,5 @@
 {
-"_source": "WoW Forever client tables, build 1.60.1.71427 (via wago.tools)",
+"_source": "WoW Forever client tables, build 1.60.1.71542 (via wago.tools)",
 "items": {
 "414": [
 "|cffffffffDalaran Sharp|r",
@@ -759,7 +759,7 @@
 "17747": [
 "|cffffffffRazorlash Root|r",
 "Requires Level 40",
-"|cff1eff00Use: Restores 750 health and mana over 10 sec. (2 Min Cooldown)|r"
+"|cff1eff00Use: Restores 750 health and 600 mana over 10 sec. (2 Min Cooldown)|r"
 ],
 "17966": [
 "|cff1eff00Onyxia Hide Backpack|r",
@@ -889,6 +889,16 @@
 "Binds when picked up",
 "Unique",
 "|cffffd100\"Chapter VI\"|r"
+],
+"21524": [
+"|cff1eff00Red Winter Hat|r",
+"Binds when picked up",
+"Head"
+],
+"21525": [
+"|cff1eff00Green Winter Hat|r",
+"Binds when picked up",
+"Head"
 ],
 "21984": [
 "|cffffffffLeft Piece of Lord Valthalak's Amulet|r",
