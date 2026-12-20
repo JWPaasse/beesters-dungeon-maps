@@ -22,7 +22,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Onyxia's Lair | 1/1 | 0/1 | 0 | 23 | 3 |
 | Ragefire Chasm | 4/4 | 0/4 | 0 | 15 | 6 |
 | Razorfen Downs | 6/6 | 0/6 | 0 | 21 | 3 |
-| Razorfen Kraul | 8/8 | 0/8 | 0 | 24 | 7 |
+| Razorfen Kraul | 8/8 | 0/8 | 0 | 25 | 7 |
 | Ruins of Lordaeron | 6/6 | 0/6 | 0 | 18 | 18 |
 | Scarlet Monastery | 7/10 | 0/10 | 0 | 35 | 7 |
 | Scholomance | 15/15 | 0/15 | 1 | 241 | 4 |
@@ -36,7 +36,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 234/246 | 0/246 | 8 | 1268 | 250 |
+| **All** | 234/246 | 0/246 | 8 | 1269 | 250 |
 
 ## Alcaz Prison
 
@@ -244,7 +244,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Roogug | yes | journal |  | 0 (+3 unknown) | 3 |
+| Roogug | yes | journal |  | 1 (+3 unknown) | 3 |
 | Aggem Thorncurse | yes | spawn point |  | 0 (+2 unknown) | 2 |
 | Death Speaker Jargba | yes | spawn point |  | 5 | 0 |
 | Overlord Ramtusk | yes | journal |  | 2 (+1 unknown) | 1 |
