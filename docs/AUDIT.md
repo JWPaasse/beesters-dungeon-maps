@@ -16,6 +16,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Excavation Site: Wetlands | 3/3 | 0/3 | 0 | 9 | 9 |
 | Gnomeregan | 6/6 | 0/6 | 0 | 24 | 4 |
 | Hall of Thanes | 4/4 | 0/4 | 0 | 12 | 12 |
+| Hyjal Summit | 0/13 | 0/13 | 12 | 3 | 3 |
 | Krol'dok Stronghold | 6/6 | 0/6 | 0 | 22 | 19 |
 | Lower Blackrock Spire | 13/14 | 0/14 | 0 | 63 | 1 |
 | Maraudon | 9/9 | 0/9 | 0 | 29 | 1 |
@@ -27,16 +28,17 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Scarlet Monastery | 7/10 | 0/10 | 0 | 35 | 7 |
 | Scholomance | 15/15 | 0/15 | 1 | 241 | 4 |
 | Shadowfang Keep | 10/10 | 0/10 | 0 | 35 | 7 |
-| Shaper's Terrace | 11/11 | 0/11 | 1 | 32 | 29 |
+| Shaper's Terrace | 11/11 | 0/11 | 1 | 34 | 29 |
 | Stratholme | 16/18 | 0/18 | 0 | 131 | 9 |
 | Sunken Temple | 6/7 | 0/7 | 3 | 20 | 1 |
+| The Barrow Deeps | 0/9 | 0/9 | 9 | 0 | 0 |
 | The Deadmines | 8/8 | 0/8 | 0 | 35 | 5 |
 | The Drowned City | 6/6 | 0/6 | 1 | 15 | 15 |
 | The Stockade | 5/6 | 0/6 | 0 | 23 | 15 |
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 234/246 | 0/246 | 8 | 1269 | 250 |
+| **All** | 234/268 | 0/268 | 29 | 1274 | 253 |
 
 ## Alcaz Prison
 
@@ -169,6 +171,24 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Magmatus | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Plunder | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Durgen Dirgehammer | yes | placed in game |  | 0 (+3 unknown) | 3 |
+
+## Hyjal Summit
+
+| Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
+|---|---|---|---|---|---|
+| Bandalar, Summit Guardian | **no** | — |  | 0 | 0 |
+| Old Gloomlurker | **no** | — |  | 0 | 0 |
+| Time-Lost Battalion | **no** | — |  | 0 | 0 |
+| Sylvestris and Stormwraith | **no** | — |  | 0 | 0 |
+| Priestess of the Eclipse | **no** | — |  | 0 | 0 |
+| The Restoration of Ala'ro | **no** | — |  | 0 | 0 |
+| Tracker Stillwind | **no** | — |  | 0 (+3 unknown) | 3 |
+| Ancient of Decay | **no** | — |  | 0 | 0 |
+| Gharalis the Abyssal | **no** | — |  | 0 | 0 |
+| Kathris the Haunted | **no** | — |  | 0 | 0 |
+| Council of Thorns | **no** | — |  | 0 | 0 |
+| Nythus the Dreambound | **no** | — |  | 0 | 0 |
+| The Wild King | **no** | — |  | 0 | 0 |
 
 ## Krol'dok Stronghold
 
@@ -322,13 +342,13 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Ravasaur Hunters | yes | placed in game |  | 0 | 0 |
 | Thunderhoof | yes | placed in game |  | 0 (+3 unknown) | 3 |
 | Venomridge | yes | placed in game |  | 0 (+3 unknown) | 3 |
-| Direhorn Matriarch | yes | placed in game |  | 0 (+3 unknown) | 3 |
+| Direhorn Matriarch | yes | placed in game |  | 0 (+4 unknown) | 3 |
 | Cinder | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | King Op | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Snowtalon | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Bolt | yes | placed in game |  | 0 (+2 unknown) | 2 |
 | Vitrix | yes | placed in game |  | 0 (+6 unknown) | 6 |
-| Nanaya | yes | placed in game |  | 0 (+6 unknown) | 3 |
+| Nanaya | yes | placed in game |  | 0 (+7 unknown) | 3 |
 
 ## Stratholme
 
@@ -364,6 +384,20 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Hazzas & Morphaz | yes | journal |  | 0 | 0 |
 | Shade of Eranikus | yes | journal |  | 7 | 1 |
 | Avatar of Hakkar | yes | journal |  | 6 | 0 |
+
+## The Barrow Deeps
+
+| Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
+|---|---|---|---|---|---|
+| Chillhowl | **no** | — |  | 0 | 0 |
+| Well of Sorrow | **no** | — |  | 0 | 0 |
+| Amethrax | **no** | — |  | 0 | 0 |
+| Khalith the Dreadspinner | **no** | — |  | 0 | 0 |
+| Elder Tangleclaw | **no** | — |  | 0 | 0 |
+| Torment of the Sayaad | **no** | — |  | 0 | 0 |
+| Del'lynar Songwood | **no** | — |  | 0 | 0 |
+| Sonya Darkhallow | **no** | — |  | 0 | 0 |
+| Umbrinoth | **no** | — |  | 0 | 0 |
 
 ## The Deadmines
 
