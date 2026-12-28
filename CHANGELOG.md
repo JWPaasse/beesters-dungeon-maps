@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.1
+
+- Hyjal Summit and The Barrow Deeps have maps now, by Santiago Reyes: four levels for Hyjal Summit (the summit itself, The Undergrove, Emerald Antechamber and Dreambound Pinnacle) and three for The Barrow Deeps (the caverns, Vor'danaar Prison and The Shadow Expanse). The map switches level by the place names on these maps; boss positions follow once they're placed in game.
+
 ## 1.11.0
 
 - The Mount Hyjal raids are in: Hyjal Summit (20 players, 13 bosses) and The Barrow Deeps (10 players, 9 bosses), with their entrances (The Barrow Deeps also from Winterspring), boss lists from the game and their quests. They have no map yet: their page says so, and the boss list is there for when a map comes.

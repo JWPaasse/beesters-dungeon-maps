@@ -297,9 +297,9 @@ def main():
         for _, m in pairs(ns.DungeonMaps) do
             if m.placeholder then placeholders = placeholders + 1 else mapCount = mapCount + 1 end
         end
-        check("32 dungeon maps (23 classic, 9 by Santiago Reyes)", mapCount == 32)
-        check("every dungeon has a map; only the two new raids wait for theirs (Blackmaw Hold: six levels)", placeholders == 2
-            and ns.DungeonMaps.hyjal.placeholder and ns.DungeonMaps.barrow.placeholder and #ns.DungeonMaps.blackmaw.floors == 6)
+        check("34 dungeon maps (23 classic, 11 by Santiago Reyes)", mapCount == 34)
+        check("every dungeon and raid has a map (Blackmaw Hold: six levels, Hyjal Summit four, The Barrow Deeps three)", placeholders == 0
+            and #ns.DungeonMaps.blackmaw.floors == 6 and #ns.DungeonMaps.hyjal.floors == 4 and #ns.DungeonMaps.barrow.floors == 3)
         local missingMaps = {}
         for key in pairs(ns.Instances) do if not ns.DungeonMaps[key] then table.insert(missingMaps, key) end end
         check("every dungeon in the list has a map", #missingMaps == 0)

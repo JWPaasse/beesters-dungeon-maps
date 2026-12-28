@@ -149,6 +149,18 @@ local SUBZONE_FLOORS = {
     scholo = { ["Chamber of Summoning"] = 2 },
     -- Its outdoor part (the first map); the deeper levels go by their own names.
     blackmaw = { ["Blackmaw Grove"] = 1, ["Blackmaw Stillwater"] = 1, ["Bonesnout's Thicket"] = 1, ["Defiled Peak"] = 1 },
+    -- From the place names on Santiago's maps; the game's own subzone names may differ.
+    hyjal = {
+        ["The Rootspire"] = 1, ["Verdant Labyrinth"] = 1, ["Southern Peaks"] = 1, ["Avuuna's Nest"] = 1,
+        ["The Undergrove"] = 2, ["The Sunken Monolith"] = 2, ["Hyjal Caverns"] = 2, ["Burial Chamber"] = 2,
+        ["Emerald Antechamber"] = 3, ["Dreambound Pinnacle"] = 4,
+    },
+    barrow = {
+        ["Fungi Forest"] = 1, ["Silken Hollow"] = 1, ["Lucent Grotto"] = 1, ["Shimmering Cavern"] = 1,
+        ["Blackmaw Den"] = 1, ["Lair of the Seer"] = 1,
+        ["Vor'danaar Prison"] = 2, ["Enfeeblement Chamber"] = 2, ["Betrayer's Cell"] = 2, ["Prison of Desire"] = 2,
+        ["The Shadow Expanse"] = 3, ["Vault of Chains"] = 3, ["Seat of the Raven"] = 3,
+    },
     -- Learned in game.
     ulda = {
         ["Hall of the Keepers"] = 1, ["Map Chamber"] = 1, ["Temple Hall"] = 1, ["The Stone Vault"] = 1,
