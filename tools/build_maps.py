@@ -45,6 +45,8 @@ SANTIAGO = {
     "shaper": ["Shaper's Terrace"],
     "blackmaw": ["Blackmaw Hold", "Festering Grotto", "Depths of the Fallen Grove", "Depths of the Elders",
                  "Depths of the Burrow", "Depths of Forbidden Magic"],
+    "hyjal": ["Hyjal Summit", "The Undergrove", "Emerald Antechamber", "Dreambound Pinnacle"],
+    "barrow": ["The Barrow Deeps", "Vor'danaar Prison", "The Shadow Expanse"],
 }
 
 # Extra levels for classic dungeons whose game map leaves part of the dungeon out, drawn for the
