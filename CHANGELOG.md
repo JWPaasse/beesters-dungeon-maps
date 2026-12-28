@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.1
 
 - Hyjal Summit and The Barrow Deeps have maps now, by Santiago Reyes: four levels for Hyjal Summit (the summit itself, The Undergrove, Emerald Antechamber and Dreambound Pinnacle) and three for The Barrow Deeps (the caverns, Vor'danaar Prison and The Shadow Expanse). The map switches level by the place names on these maps; boss positions follow once they're placed in game.
 
