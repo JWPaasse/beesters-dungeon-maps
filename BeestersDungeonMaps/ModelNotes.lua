@@ -14,7 +14,8 @@ local function HasPicture(encounterID)
     for _, list in pairs(ns.Bosses or {}) do
         for _, b in ipairs(list) do
             if b[1] == encounterID then
-                return b[3] and ns.BossModels and ns.BossModels[b[3]] ~= nil
+                return (b[3] and ns.BossModels and ns.BossModels[b[3]] ~= nil)
+                    or (ns.EncounterModels and ns.EncounterModels[encounterID] ~= nil)
             end
         end
     end

@@ -245,6 +245,9 @@ ns.BossModels = {
     [16101] = 16018,
     [16118] = 16020,
 }
+-- [encounterID] = creature display ID, for bosses without a known creature (noted in game)
+ns.EncounterModels = {
+}
 
 -- [npcID] = { minLevel, maxLevel, rank (1 elite, 2 rare elite, 3 boss, 4 rare), creature type }
 -- (CMaNGOS Classic-DB, GPL-3.0)

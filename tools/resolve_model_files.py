@@ -4,7 +4,8 @@
     python3 tools/resolve_model_files.py            (all noted bosses)
     python3 tools/resolve_model_files.py 123137     (only show what one model file leads to)
 
-tools/learned_model_files.json holds, per boss creature, the model file the game drew when a
+tools/learned_model_files.json holds, per boss creature ("enc:<encounterID>" for bosses without a
+known creature, such as the new raids'), the model file the game drew when a
 player pulled it (the addon notes these as modelFiles in its settings). The WoW Forever client's
 own tables (CreatureModelData, CreatureDisplayInfo, via wago.tools) lead from that file to the
 creature display ID the addon needs for the picture. A model often has several skins; the newest

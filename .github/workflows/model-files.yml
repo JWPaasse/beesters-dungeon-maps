@@ -14,7 +14,6 @@ on:
     paths:
       - "tools/learned_model_files.json"
       - "tools/resolve_model_files.py"
-      - "tools/fetch_game_creatures.py"
       - ".github/workflows/model-files.yml"
 
 permissions:
@@ -30,13 +29,10 @@ jobs:
           python-version: "3.12"
       - name: Look up the pictures
         run: python3 tools/resolve_model_files.py ${{ inputs.show }}
-      - name: Look up the new bosses in the game's creature table
-        if: ${{ !inputs.show }}
-        run: python3 tools/fetch_game_creatures.py
       - name: Commit
         if: ${{ !inputs.show }}
         run: |
-          git add tools/learned_models.json tools/game_creatures.json BeestersDungeonMaps/Data/Bosses.lua
+          git add tools/learned_models.json BeestersDungeonMaps/Data/Bosses.lua
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

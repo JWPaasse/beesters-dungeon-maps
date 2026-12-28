@@ -36,20 +36,25 @@ def info_block(info):
     return "\n".join(lines)
 
 
-def models_block(models, game_models=None):
+def models_block(models):
     """The classic bosses' models, plus the Forever bosses' models noted in game when a player
     targeted them (tools/learned_models.json, from their saved settings)."""
     models = dict(models)
     if LEARNED.exists():
         for nid, display in json.loads(LEARNED.read_text(encoding="utf-8"))["models"].items():
             models.setdefault(nid, display)
-    # Bosses found by name in the game's own creature table (tools/game_creatures.json).
-    for nid, display in (game_models or {}).items():
-        models.setdefault(nid, display)
+    # Bosses with no creature number (the new raids'): noted per encounter, "enc:<encounterID>".
+    by_encounter = {k[4:]: v for k, v in models.items() if str(k).startswith("enc:")}
+    models = {k: v for k, v in models.items() if not str(k).startswith("enc:")}
     lines = ["-- [npcID] = creature display ID, for the boss's picture (CMaNGOS Classic-DB, GPL-3.0;",
              "-- bosses new in WoW Forever: noted in game, tools/learned_models.json)", "ns.BossModels = {"]
     for nid in sorted(models, key=int):
         lines.append("    [%s] = %d," % (nid, models[nid]))
+    lines.append("}")
+    lines += ["-- [encounterID] = creature display ID, for bosses without a known creature (noted in game)",
+              "ns.EncounterModels = {"]
+    for enc in sorted(by_encounter, key=int):
+        lines.append("    [%s] = %d," % (enc, by_encounter[enc]))
     lines.append("}")
     return "\n".join(lines)
 
@@ -58,7 +63,7 @@ def write_block(models):
     text = BOSSES.read_text(encoding="utf-8")
     block = models_block(models)
     if "ns.BossModels = {" in text:
-        text = re.sub(r"-- \[npcID\] = creature display ID.*?\nns\.BossModels = \{.*?\n\}", lambda m: block, text, flags=re.S)
+        text = re.sub(r"-- \[npcID\] = creature display ID.*?\nns\.BossModels = \{.*?\n\}(\n-- \[encounterID\].*?\nns\.EncounterModels = \{.*?\n\})?", lambda m: block, text, flags=re.S)
     else:
         text = text.replace("-- [npcID] = { itemID, ... }", block + "\n\n-- [npcID] = { itemID, ... }", 1)
     if INFO.exists():

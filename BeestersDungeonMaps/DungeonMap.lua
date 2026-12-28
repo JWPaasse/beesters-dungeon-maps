@@ -897,7 +897,8 @@ end
 local function BossDisplayID(key, boss)
     local id = boss and boss.npcID and ns.BossModels and ns.BossModels[boss.npcID]
     if id then return id end
-    return nil
+    -- Bosses without a known creature (the new raids'): their model, noted per encounter.
+    return boss and boss.encounterID and ns.EncounterModels and ns.EncounterModels[boss.encounterID] or nil
 end
 
 local function UpdateBossPin(button)
