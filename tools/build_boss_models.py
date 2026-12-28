@@ -36,13 +36,16 @@ def info_block(info):
     return "\n".join(lines)
 
 
-def models_block(models):
+def models_block(models, game_models=None):
     """The classic bosses' models, plus the Forever bosses' models noted in game when a player
     targeted them (tools/learned_models.json, from their saved settings)."""
     models = dict(models)
     if LEARNED.exists():
         for nid, display in json.loads(LEARNED.read_text(encoding="utf-8"))["models"].items():
             models.setdefault(nid, display)
+    # Bosses found by name in the game's own creature table (tools/game_creatures.json).
+    for nid, display in (game_models or {}).items():
+        models.setdefault(nid, display)
     lines = ["-- [npcID] = creature display ID, for the boss's picture (CMaNGOS Classic-DB, GPL-3.0;",
              "-- bosses new in WoW Forever: noted in game, tools/learned_models.json)", "ns.BossModels = {"]
     for nid in sorted(models, key=int):

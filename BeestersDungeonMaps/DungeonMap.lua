@@ -826,7 +826,8 @@ end
 
 -- Boss pin: the boss's still portrait in a round gold ring, with a small skull in the bottom-left
 -- corner. Bosses without a known portrait keep the plain skull.
-local PIN_SIZE, RING_SIZE, BADGE_SIZE = 30, 38, 14
+-- Three quarters of the first size (December 2026): the bigger pins hid too much of the map.
+local PIN_SIZE, RING_SIZE, BADGE_SIZE = 22, 28, 11
 local QUEST_BLUE = { 0.25, 0.55, 1 } -- the blue of the game's quest objective areas
 local PORTRAIT_MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
 local GOLD_RING = "Interface\\Common\\GoldRing"
@@ -860,7 +861,7 @@ local function CreateBossButton(parent)
     -- Skull badge: a dark disc with the skull on it.
     button.BadgeBack = button.Over:CreateTexture(nil, "OVERLAY", nil, 2)
     button.BadgeBack:SetSize(BADGE_SIZE, BADGE_SIZE)
-    button.BadgeBack:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", -3, -3)
+    button.BadgeBack:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", -2, -2)
     button.BadgeBack:SetColorTexture(0.12, 0.08, 0.04, 1)
     local badgeMask = button.Over:CreateMaskTexture()
     badgeMask:SetTexture(PORTRAIT_MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
@@ -872,7 +873,7 @@ local function CreateBossButton(parent)
     SetSkull(button.Badge)
     -- Plain skull, for bosses without a portrait.
     button.Icon = button:CreateTexture(nil, "ARTWORK", nil, 2)
-    button.Icon:SetSize(20, 20)
+    button.Icon:SetSize(15, 15)
     button.Icon:SetPoint("CENTER")
     SetSkull(button.Icon)
     button.Highlight = button.Over:CreateTexture(nil, "HIGHLIGHT")
@@ -881,7 +882,7 @@ local function CreateBossButton(parent)
     -- The quest you selected has you kill this boss: a blue area round it, like the game's
     -- quest objective areas on the map.
     button.QuestArea = button:CreateTexture(nil, "BACKGROUND")
-    button.QuestArea:SetSize(RING_SIZE + 22, RING_SIZE + 22)
+    button.QuestArea:SetSize(RING_SIZE + 16, RING_SIZE + 16)
     button.QuestArea:SetPoint("CENTER")
     button.QuestArea:SetTexture(PORTRAIT_MASK)
     button.QuestArea:SetVertexColor(QUEST_BLUE[1], QUEST_BLUE[2], QUEST_BLUE[3], 0.55)
@@ -1016,7 +1017,7 @@ end
 -- Where a boss starts before you fight it elsewhere (Pusillin, who runs off when you talk to
 -- him): a small pin with a speech bubble, apart from the boss pins (ns.BossStarts).
 ----------------------------------------------------------------------
-local START_SIZE = 18
+local START_SIZE = 14
 
 local function CreateStartPin(parent)
     local pin = CreateFrame("Frame", nil, parent)
@@ -1029,7 +1030,7 @@ local function CreateStartPin(parent)
     pin.Icon = pin:CreateTexture(nil, "ARTWORK")
     pin.Icon:SetTexture("Interface\\GossipFrame\\GossipGossipIcon")
     pin.Icon:SetPoint("CENTER")
-    pin.Icon:SetSize(START_SIZE - 6, START_SIZE - 6)
+    pin.Icon:SetSize(START_SIZE - 4, START_SIZE - 4)
     pin:EnableMouse(true)
     pin:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -1066,7 +1067,7 @@ local questTargets -- { bosses = {npcID = true}, spots = { {floor, x, y, name}, 
 
 local function CreateQuestSpot(parent)
     local spot = CreateFrame("Frame", nil, parent)
-    spot:SetSize(26, 26)
+    spot:SetSize(20, 20)
     spot:SetFrameLevel(parent:GetFrameLevel() + 2)
     spot.Area = spot:CreateTexture(nil, "ARTWORK")
     spot.Area:SetAllPoints()
@@ -1074,7 +1075,7 @@ local function CreateQuestSpot(parent)
     spot.Area:SetVertexColor(QUEST_BLUE[1], QUEST_BLUE[2], QUEST_BLUE[3], 0.55)
     spot.Ring = spot:CreateTexture(nil, "OVERLAY")
     spot.Ring:SetTexture(GOLD_RING)
-    spot.Ring:SetSize(30, 30)
+    spot.Ring:SetSize(23, 23)
     spot.Ring:SetPoint("CENTER")
     spot.Ring:SetDesaturated(true)
     spot.Ring:SetVertexColor(0.55, 0.75, 1)
