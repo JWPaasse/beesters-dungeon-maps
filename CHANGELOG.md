@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0
 
 - The Mount Hyjal raids are in: Hyjal Summit (20 players, 13 bosses) and The Barrow Deeps (10 players, 9 bosses), with their entrances (The Barrow Deeps also from Winterspring), boss lists from the game and their quests. They have no map yet: their page says so, and the boss list is there for when a map comes.
 - Witch Doctor Zum'rah has his loot, portrait and level line back. A second creature of the same name in QuestieDB had taken his place.
