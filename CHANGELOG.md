@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The Barrow Deeps has its boss positions.
+- "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
+- Boss pins on the dungeon maps are a quarter smaller, so they cover less of the map.
+- Bosses new in the raids get their portrait once someone pulls them with the addon on (the game shows which model the boss uses when the fight starts).
+
 ## 1.11.1
 
 - Hyjal Summit and The Barrow Deeps have maps now, by Santiago Reyes: four levels for Hyjal Summit (the summit itself, The Undergrove, Emerald Antechamber and Dreambound Pinnacle) and three for The Barrow Deeps (the caverns, Vor'danaar Prison and The Shadow Expanse). The map switches level by the place names on these maps; boss positions follow once they're placed in game.
