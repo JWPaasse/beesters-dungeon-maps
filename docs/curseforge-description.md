@@ -48,7 +48,7 @@ The aim from day one: nothing in this addon should look like an addon. Every par
 
 - **Boss positions in the newest dungeons:** most still need placing on their new maps.
 - **Quest data of the newest dungeons:** some quest givers and chains are still missing, and fill in as QuestieDB adds them.
-- **Raids:** Barrow Deeps and Hyjal Summit follow after they open on 9 December.
+- **Raids:** Hyjal Summit and The Barrow Deeps have their entrances, bosses and quests, but no maps yet.
 - **Incomplete data:** a dungeon still missing a map, a boss position or loot shows a "Work in progress" tag. Hover it to see what's missing.
 - **Language:** English only for now.
 

@@ -257,12 +257,13 @@ def main():
             return None
         # The creature spawned in this dungeon; else (several creatures of that name, none with
         # known spawns: WoW Forever's new bosses) the one QuestieDB knows the most loot of.
+        # Several spawned here (QuestieDB adding a second Witch Doctor Zum'rah in December 2026):
+        # the one with the known loot, then the original (lowest) creature number.
         best, best_key = None, None
         for nid in candidates:
             spawns = to_py(npcs[nid][N_SPAWNS]) or {}
-            if isinstance(spawns, dict) and areas & set(spawns):
-                return nid
-            key = (not spawns and (npcs[nid][N_RANK] or 0) >= 1, drop_counts.get(nid, 0))
+            here = isinstance(spawns, dict) and bool(areas & set(spawns))
+            key = (here, not spawns and (npcs[nid][N_RANK] or 0) >= 1, drop_counts.get(nid, 0), -nid)
             if best is None or key > best_key:
                 best, best_key = nid, key
         return best

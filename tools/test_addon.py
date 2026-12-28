@@ -298,7 +298,8 @@ def main():
             if m.placeholder then placeholders = placeholders + 1 else mapCount = mapCount + 1 end
         end
         check("32 dungeon maps (23 classic, 9 by Santiago Reyes)", mapCount == 32)
-        check("every dungeon has a map now (Blackmaw Hold: six levels)", placeholders == 0 and #ns.DungeonMaps.blackmaw.floors == 6)
+        check("every dungeon has a map; only the two new raids wait for theirs (Blackmaw Hold: six levels)", placeholders == 2
+            and ns.DungeonMaps.hyjal.placeholder and ns.DungeonMaps.barrow.placeholder and #ns.DungeonMaps.blackmaw.floors == 6)
         local missingMaps = {}
         for key in pairs(ns.Instances) do if not ns.DungeonMaps[key] then table.insert(missingMaps, key) end end
         check("every dungeon in the list has a map", #missingMaps == 0)
@@ -662,8 +663,8 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         ns:CloseDungeonMap(true)
         ns.BossPositions.shaper = realShaper
         -- Coming soon: instances without data appear greyed out in their zone's Dungeons menu.
-        local soon = ns:ComingSoonOnMap(1450)
-        check("a coming-soon raid is found by its zone name", #soon == 2 and soon[1].name == "Barrow Deeps")
+        check("nothing is coming soon now: the Mount Hyjal raids are in", #ns:ComingSoonOnMap(1450) == 0)
+        check("Hyjal Summit has its bosses from the game", #(ns.Bosses.hyjal or {}) == 13 and #(ns.Bosses.barrow or {}) == 9)
         check("Shaper's Terrace isn't coming soon any more", #ns:ComingSoonOnMap(1446) == 0)
         check("the new dungeons have entrances (read off the map in game)", ns:EntranceMapFor("shaper") == 1449 and ns:EntranceMapFor("alcaz") == 1445)
         -- A dungeon whose entrance isn't known is still listed under its zone.
@@ -700,7 +701,7 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         check("being inside a new dungeon is recognised", ns.InstanceByMap[2970] == "drowned")
         ns:CloseDungeonMap(true)
         ns.DungeonMaps.shaper = realMap
-        check("coming-soon dungeons show on the continent too", #ns:ComingSoonOnMap(1414) >= 1)
+        check("being inside the new raids is recognised", ns.InstanceByMap[2981] == "hyjal" and ns.InstanceByMap[3052] == "barrow")
 
         -- The top bar's menu while a dungeon map is open over the world view (opened inside the
         -- dungeon, or in combat) still lists the dungeons of that dungeon's zone.

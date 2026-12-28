@@ -106,10 +106,12 @@ ns.InstanceByMap = {
     [2959] = "dal",
     [2970] = "drowned",
     [2974] = "blackmaw",
+    [2981] = "hyjal",
     [2994] = "alcaz",
     [2998] = "exc",
     [2999] = "rol",
     [3001] = "shaper",
     [3039] = "kroldok",
+    [3052] = "barrow",
     [3065] = "hot",
 }
