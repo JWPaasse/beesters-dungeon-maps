@@ -734,6 +734,15 @@
 "Quest Item",
 "Unique"
 ],
+"16665": [
+"|cff1eff00Tome of Tranquilizing Shot|r",
+"Binds when picked up",
+"Unique",
+"Classes: Hunter",
+"Requires Level 60",
+"Use: Teaches Tranquilizing Shot.",
+"Attempts to remove 1 Frenzy effect from an enemy creature."
+],
 "17008": [
 "|cffffffffSmall Scroll|r",
 "Binds when picked up",
@@ -1558,6 +1567,17 @@
 "Unique",
 "|cffffd100\"A stone marked with the sigil of the titan Freya.\"|r"
 ],
+"272403": [
+"|cffa335eeValiant's Waistguard|r",
+"Binds when picked up",
+"Waist\tPlate",
+"385 Armor",
+"+14 Strength",
+"+24 Agility",
+"+11 Stamina",
+"Classes: Warrior",
+"Requires Level 60"
+],
 "273085": [
 "|cff1eff00Blueprint: Fermenter|r",
 " ",
@@ -1918,6 +1938,36 @@
 "|cffffffffFragment of the Firelands|r",
 "Quest Item",
 "Unique"
+],
+"277172": [
+"|cff0070ddCorrupted Chillhowl Shard|r",
+"Binds when picked up",
+"Unique",
+"|cff1eff00Use: Combine all shards found within the Barrow Deeps into something new.|r"
+],
+"277174": [
+"|cff0070ddCorrupted Dreadspinner Shard|r",
+"Binds when picked up",
+"Unique",
+"|cff1eff00Use: Combine all shards found within the Barrow Deeps into something new.|r"
+],
+"277175": [
+"|cff0070ddCorrupted Tangleclaw Shard|r",
+"Binds when picked up",
+"Unique",
+"|cff1eff00Use: Combine all shards found within the Barrow Deeps into something new.|r"
+],
+"277178": [
+"|cff0070ddCorrupted Sorrowful Shard|r",
+"Binds when picked up",
+"Unique",
+"|cff1eff00Use: Combine all shards found within the Barrow Deeps into something new.|r"
+],
+"277179": [
+"|cff0070ddCorrupted Amethrax Shard|r",
+"Binds when picked up",
+"Unique",
+"|cff1eff00Use: Combine all shards found within the Barrow Deeps into something new.|r"
 ],
 "280438": [
 "|cffffffffAbominable Head|r",

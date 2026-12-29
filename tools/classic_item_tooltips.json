@@ -7183,6 +7183,40 @@
 "|cff1eff00Equip: (effect not listed here)|r",
 "|cff808080Classic values; WoW Forever may differ.|r"
 ],
+"18202": [
+"|cffa335eeEskhandar's Left Claw|r",
+"Binds when picked up",
+"Off Hand\tFist Weapon",
+"50 - 94 Damage\tSpeed 1.50",
+"(48.0 damage per second)",
+"+4 Agility",
+"Durability 75 / 75",
+"Requires Level 60",
+"|cff1eff00Chance on hit: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"18203": [
+"|cffa335eeEskhandar's Right Claw|r",
+"Binds when picked up",
+"Main Hand\tFist Weapon",
+"50 - 94 Damage\tSpeed 1.50",
+"(48.0 damage per second)",
+"+4 Agility",
+"Durability 75 / 75",
+"Requires Level 60",
+"|cff1eff00Chance on hit: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
+"18204": [
+"|cffa335eeEskhandar's Pelt|r",
+"Binds when picked up",
+"Back\tCloth",
+"51 Armor",
+"+20 Stamina",
+"Requires Level 60",
+"|cff1eff00Equip: (effect not listed here)|r",
+"|cff808080Classic values; WoW Forever may differ.|r"
+],
 "18205": [
 "|cffa335eeEskhandar's Collar|r",
 "Binds when picked up",

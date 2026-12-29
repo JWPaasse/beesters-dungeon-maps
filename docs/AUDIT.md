@@ -16,7 +16,7 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Excavation Site: Wetlands | 3/3 | 0/3 | 0 | 9 | 9 |
 | Gnomeregan | 6/6 | 0/6 | 0 | 24 | 4 |
 | Hall of Thanes | 4/4 | 0/4 | 0 | 12 | 12 |
-| Hyjal Summit | 0/13 | 0/13 | 12 | 3 | 3 |
+| Hyjal Summit | 13/13 | 0/13 | 0 | 204 | 200 |
 | Krol'dok Stronghold | 6/6 | 0/6 | 0 | 22 | 19 |
 | Lower Blackrock Spire | 13/14 | 0/14 | 0 | 63 | 1 |
 | Maraudon | 9/9 | 0/9 | 0 | 29 | 1 |
@@ -31,14 +31,14 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 | Shaper's Terrace | 11/11 | 0/11 | 1 | 34 | 29 |
 | Stratholme | 16/18 | 0/18 | 0 | 131 | 9 |
 | Sunken Temple | 6/7 | 0/7 | 3 | 20 | 1 |
-| The Barrow Deeps | 0/9 | 0/9 | 9 | 0 | 0 |
+| The Barrow Deeps | 9/9 | 0/9 | 2 | 87 | 81 |
 | The Deadmines | 8/8 | 0/8 | 0 | 35 | 5 |
 | The Drowned City | 6/6 | 0/6 | 1 | 15 | 15 |
 | The Stockade | 5/6 | 0/6 | 0 | 23 | 15 |
 | Uldaman | 8/8 | 0/8 | 0 | 27 | 7 |
 | Upper Blackrock Spire | 6/8 | 0/8 | 0 | 68 | 0 |
 | Wailing Caverns | 8/8 | 0/8 | 0 | 37 | 4 |
-| **All** | 234/268 | 0/268 | 29 | 1274 | 253 |
+| **All** | 256/268 | 0/268 | 10 | 1562 | 531 |
 
 ## Alcaz Prison
 
@@ -176,19 +176,19 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Bandalar, Summit Guardian | **no** | — |  | 0 | 0 |
-| Old Gloomlurker | **no** | — |  | 0 | 0 |
-| Time-Lost Battalion | **no** | — |  | 0 | 0 |
-| Sylvestris and Stormwraith | **no** | — |  | 0 | 0 |
-| Priestess of the Eclipse | **no** | — |  | 0 | 0 |
-| The Restoration of Ala'ro | **no** | — |  | 0 | 0 |
-| Tracker Stillwind | **no** | — |  | 0 (+3 unknown) | 3 |
-| Ancient of Decay | **no** | — |  | 0 | 0 |
-| Gharalis the Abyssal | **no** | — |  | 0 | 0 |
-| Kathris the Haunted | **no** | — |  | 0 | 0 |
-| Council of Thorns | **no** | — |  | 0 | 0 |
-| Nythus the Dreambound | **no** | — |  | 0 | 0 |
-| The Wild King | **no** | — |  | 0 | 0 |
+| Bandalar, Summit Guardian | yes | placed in game |  | 1 (+18 unknown) | 18 |
+| Old Gloomlurker | yes | placed in game |  | 0 (+18 unknown) | 18 |
+| Time-Lost Battalion | yes | placed in game |  | 0 (+19 unknown) | 19 |
+| Sylvestris Dusksong | yes | placed in game |  | 1 (+18 unknown) | 18 |
+| Anara Chillwind | yes | placed in game |  | 0 (+19 unknown) | 19 |
+| Elder Minderel | yes | placed in game |  | 0 (+19 unknown) | 19 |
+| Tracker Stillwind | yes | placed in game |  | 1 (+11 unknown) | 11 |
+| Ancient of Decay | yes | placed in game |  | 0 (+20 unknown) | 19 |
+| Gharalis the Abyssal | yes | placed in game |  | 0 (+18 unknown) | 18 |
+| Kathris the Haunted | yes | placed in game |  | 0 (+11 unknown) | 11 |
+| Council of Thorns | yes | placed in game |  | 0 (+2 unknown) | 2 |
+| Nythus the Dreambound | yes | placed in game |  | 0 (+6 unknown) | 6 |
+| The Wild King | yes | placed in game |  | 0 (+22 unknown) | 22 |
 
 ## Krol'dok Stronghold
 
@@ -389,15 +389,15 @@ loot the addon shows (Bind on Pickup, Uncommon+), and loot without WoW Forever's
 
 | Boss | Position | Source | Confirmed | Loot shown | Without tooltip |
 |---|---|---|---|---|---|
-| Chillhowl | **no** | — |  | 0 | 0 |
-| Well of Sorrow | **no** | — |  | 0 | 0 |
-| Amethrax | **no** | — |  | 0 | 0 |
-| Khalith the Dreadspinner | **no** | — |  | 0 | 0 |
-| Elder Tangleclaw | **no** | — |  | 0 | 0 |
-| Torment of the Sayaad | **no** | — |  | 0 | 0 |
-| Del'lynar Songwood | **no** | — |  | 0 | 0 |
-| Sonya Darkhallow | **no** | — |  | 0 | 0 |
-| Umbrinoth | **no** | — |  | 0 | 0 |
+| Chillhowl | yes | placed in game |  | 1 (+10 unknown) | 9 |
+| Well of Sorrow | yes | placed in game |  | 0 (+11 unknown) | 10 |
+| Amethrax | yes | placed in game |  | 0 (+11 unknown) | 10 |
+| Khalith the Dreadspinner | yes | placed in game |  | 0 (+11 unknown) | 10 |
+| Elder Tangleclaw | yes | placed in game |  | 0 (+11 unknown) | 10 |
+| Ravus and Darlissa | yes | placed in game |  | 0 (+13 unknown) | 13 |
+| Del'lynar Songwood | yes | placed in game |  | 0 | 0 |
+| Sonya Darkhallow | yes | placed in game |  | 0 | 0 |
+| Umbrinoth | yes | placed in game |  | 0 (+19 unknown) | 19 |
 
 ## The Deadmines
 
