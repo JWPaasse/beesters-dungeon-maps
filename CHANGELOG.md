@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0
 
 - The Barrow Deeps and Hyjal Summit have their boss positions.
 - "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
