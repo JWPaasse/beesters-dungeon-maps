@@ -43,8 +43,15 @@ def models_block(models, extra=None):
     if LEARNED.exists():
         for nid, display in json.loads(LEARNED.read_text(encoding="utf-8"))["models"].items():
             models.setdefault(nid, display)
-    # Bosses new in WoW Forever's raids, from Wowhead (tools/forever_creatures.json).
-    models = dict(models)
+    # Bosses new in WoW Forever, from Wowhead's WoW Forever database (tools/forever_creatures.json):
+    # read here, so every script that rewrites this block keeps them.
+    forever = ROOT / "tools" / "forever_creatures.json"
+    if forever.exists():
+        data = json.loads(forever.read_text(encoding="utf-8"))
+        for entry in data.get("creatures", {}).values():
+            models.setdefault(str(entry["id"]), entry["display"])
+        for nid, display in data.get("byNpc", {}).items():
+            models.setdefault(str(nid), display)
     for nid, display in (extra or {}).items():
         models.setdefault(nid, display)
     # Bosses with no creature number (the new raids'): noted per encounter, "enc:<encounterID>".
