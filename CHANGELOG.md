@@ -5,7 +5,8 @@
 - The Barrow Deeps has its boss positions.
 - "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
 - Boss pins on the dungeon maps are a quarter smaller, so they cover less of the map.
-- 21 of the 22 raid bosses have their portrait, and 18 their loot, from Wowhead's WoW Forever database. Loot in WoW Forever is only known once players have looted it, so some lists are still short. Not known yet: the loot of Del'lynar Songwood, Sonya Darkhallow, Priestess of the Eclipse and The Restoration of Ala'ro (from chests), and the Priestess's portrait (the addon notes her model when you fight her).
+- All 22 raid bosses have their portrait, and 20 their loot, from Wowhead's WoW Forever database. Loot in WoW Forever is only known once players have looted it, so some lists are still short. Del'lynar Songwood's and Sonya Darkhallow's loot (from chests) isn't known yet.
+- Three Hyjal Summit bosses go by their own names now, as on Wowhead: Sylvestris Dusksong (was Sylvestris and Stormwraith), Anara Chillwind (Priestess of the Eclipse) and Elder Minderel (The Restoration of Ala'ro).
 
 ## 1.11.1
 

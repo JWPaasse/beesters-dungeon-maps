@@ -416,6 +416,11 @@
         "words": [
           "Hyjal Summit"
         ]
+      },
+      "renames": {
+        "Sylvestris and Stormwraith": "Sylvestris Dusksong",
+        "Priestess of the Eclipse": "Anara Chillwind",
+        "The Restoration of Ala'ro": "Elder Minderel"
       }
     },
     "16871": {

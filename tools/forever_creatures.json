@@ -46,16 +46,6 @@
    "id": 250070,
    "display": 140148
   },
-  "Sylvestris and Stormwraith": {
-   "id": 257638,
-   "display": 140306,
-   "note": "Sylvestris Dusksong; Stormwraith is 250071, display 140324"
-  },
-  "The Restoration of Ala'ro": {
-   "id": 250073,
-   "display": 136173,
-   "note": "Ala'ro"
-  },
   "Tracker Stillwind": {
    "id": 250074,
    "display": 136167
@@ -90,9 +80,22 @@
    "id": 250081,
    "display": 136165,
    "note": "Vaelorian, who carries the battalion's loot on Wowhead"
+  },
+  "Sylvestris Dusksong": {
+   "id": 257638,
+   "display": 140306,
+   "note": "with Stormwraith (250071, display 140324)"
+  },
+  "Elder Minderel": {
+   "id": 253861,
+   "display": 138023,
+   "note": "the encounter the game calls The Restoration of Ala'ro"
+  },
+  "Anara Chillwind": {
+   "id": 249787,
+   "display": 136065,
+   "note": "the encounter the game calls Priestess of the Eclipse"
   }
  },
- "notFound": [
-  "Priestess of the Eclipse"
- ]
+ "notFound": []
 }
