@@ -1,5 +1,5 @@
 {
- "_source": "Creature numbers and display IDs of the bosses new in WoW Forever's raids, looked up on Wowhead's WoW Forever database (wowhead.com/forever, the NPC pages' 3D viewer) on 29 December 2026. For an encounter with several bosses, the creature whose picture stands for it. tools/build_bosses.py uses these for bosses QuestieDB doesn't know.",
+ "_source": "Creature numbers and display IDs of the bosses new in WoW Forever's raids, looked up on Wowhead's WoW Forever database (wowhead.com/forever, the NPC pages' 3D viewer) on 29 December 2026. For an encounter with several bosses, the creature whose picture stands for it. tools/build_bosses.py uses these for bosses QuestieDB doesn't know. \"byNpc\": [creature] = display ID for the new dungeons' bosses, from the same NPC pages.",
  "creatures": {
   "Chillhowl": {
    "id": 259867,
@@ -95,7 +95,73 @@
    "id": 249787,
    "display": 136065,
    "note": "the encounter the game calls Priestess of the Eclipse"
+  },
+  "Deathless Guardians": {
+   "id": 260213,
+   "display": 142268,
+   "note": "one Deathless Guardian, for the group"
+  },
+  "Ravasaur Hunters": {
+   "id": 253214,
+   "display": 4442,
+   "note": "one Ravasaur Hunter, for the group"
   }
  },
- "notFound": []
+ "notFound": [],
+ "byNpc": {
+  "245999": 129891,
+  "246003": 129894,
+  "246008": 129895,
+  "246016": 129900,
+  "246017": 129954,
+  "246020": 130061,
+  "247032": 130235,
+  "247126": 145787,
+  "247195": 140708,
+  "247198": 130427,
+  "247206": 130432,
+  "247207": 130436,
+  "247209": 130440,
+  "247231": 131644,
+  "247234": 130447,
+  "255391": 7914,
+  "255702": 149885,
+  "255997": 4973,
+  "256236": 140092,
+  "257016": 2317,
+  "258905": 144475,
+  "258924": 144487,
+  "260042": 142144,
+  "260243": 142286,
+  "260322": 144209,
+  "260325": 144210,
+  "260326": 144224,
+  "261306": 142826,
+  "261311": 142840,
+  "261316": 1070,
+  "263886": 143898,
+  "250483": 144189,
+  "250631": 138667,
+  "250657": 144175,
+  "250660": 144188,
+  "253201": 142989,
+  "256035": 139455,
+  "256097": 144170,
+  "258964": 141215,
+  "258966": 141217,
+  "258968": 141218,
+  "258972": 141219,
+  "259281": 141443,
+  "261319": 142837,
+  "261809": 143832,
+  "261812": 144514,
+  "261813": 144511,
+  "261974": 143035,
+  "261993": 143129,
+  "262081": 143063,
+  "262127": 144515,
+  "262297": 143122,
+  "264773": 14424,
+  "272561": 147098
+ }
 }

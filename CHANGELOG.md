@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Every boss has a portrait now, all 277: the bosses of WoW Forever's new dungeons (Krol'dok Stronghold, Blackmaw Hold, Dalaran, Shaper's Terrace and the others) got theirs from Wowhead's WoW Forever database too.
+- Fixed: the raid bosses' portraits from 1.12.0 went missing again after an automatic data update.
+
 ## 1.12.0
 
 - The Barrow Deeps and Hyjal Summit have their boss positions.

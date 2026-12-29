@@ -908,17 +908,21 @@ function GetQuestDifficultyColor() return { r = 1, g = 1, b = 0 } end
         check("an item tooltip says which boss drops it, and where", dropText and dropText:find("Taragaman the Hungerer (Ragefire Chasm)", 1, true) ~= nil)
         check("an item no boss drops gets no drop line", ns.DroppedByText(6948) == nil)
         print("drop line: " .. tostring(dropText))
-        -- A new Forever boss has no picture: the pin is a ring with the skull, like the others.
+        -- The new Forever bosses have their pictures (from Wowhead's WoW Forever database).
+        local shown = {}
+        local realPortrait = SetPortraitTextureFromCreatureDisplayID
+        SetPortraitTextureFromCreatureDisplayID = function(texture, displayID) shown[texture] = displayID end
         GetInstanceInfo = function() return "Krol'dok Stronghold", "party", 1, "Normal", 5, 0, false, 3039 end
         runEvent(nil, "PLAYER_ENTERING_WORLD")
         ns:OpenDungeonMap("kroldok")
         local mugg
         for _, b in ipairs(BeestersDungeonMapsView.BossButtons) do if b:IsShown() and b.boss.name == "Overlord Mugg" then mugg = b end end
-        check("a new Forever boss gets the ring with a skull, no 3D model", mugg and mugg.Ring:IsShown() and mugg.Icon:IsShown() and rawget(mugg, "Model") == nil)
+        check("a new Forever boss shows its portrait (Overlord Mugg)", mugg and shown[mugg.Portrait] == ns.BossModels[258968])
         ns:OpenDungeonMap("drowned")
         local guardians
         for _, b in ipairs(BeestersDungeonMapsView.BossButtons) do if b:IsShown() and b.boss.name == "Deathless Guardians" then guardians = b end end
-        check("a boss with no creature to draw gets the ring with a skull", guardians and guardians.Ring:IsShown() and guardians.Icon:IsShown())
+        check("a group of bosses shows one of them (Deathless Guardians)", guardians and shown[guardians.Portrait] ~= nil)
+        SetPortraitTextureFromCreatureDisplayID = realPortrait
         -- From the data: "Level ?? Dragonkin (Boss)", like the game's tooltip.
         ns.BossInfo = ns.BossInfo or {}
         ns.BossInfo[999001] = { 63, 63, 3, 2 }
