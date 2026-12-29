@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The Barrow Deeps has its boss positions.
+- The Barrow Deeps and Hyjal Summit have their boss positions.
 - "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
 - Boss pins on the dungeon maps are a quarter smaller, so they cover less of the map.
 - All 22 raid bosses have their portrait, and 20 their loot, from Wowhead's WoW Forever database. Loot in WoW Forever is only known once players have looted it, so some lists are still short. Del'lynar Songwood's and Sonya Darkhallow's loot (from chests) isn't known yet.
