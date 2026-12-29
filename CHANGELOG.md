@@ -5,7 +5,7 @@
 - The Barrow Deeps has its boss positions.
 - "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
 - Boss pins on the dungeon maps are a quarter smaller, so they cover less of the map.
-- 20 of the 22 raid bosses have their portrait, from Wowhead's WoW Forever database. For the others (Time-Lost Battalion, Priestess of the Eclipse), the addon notes the model when you fight them.
+- 21 of the 22 raid bosses have their portrait, and 18 their loot, from Wowhead's WoW Forever database. Loot in WoW Forever is only known once players have looted it, so some lists are still short. Not known yet: the loot of Del'lynar Songwood, Sonya Darkhallow, Priestess of the Eclipse and The Restoration of Ala'ro (from chests), and the Priestess's portrait (the addon notes her model when you fight her).
 
 ## 1.11.1
 
