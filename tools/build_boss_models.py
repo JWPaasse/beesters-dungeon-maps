@@ -36,13 +36,17 @@ def info_block(info):
     return "\n".join(lines)
 
 
-def models_block(models):
+def models_block(models, extra=None):
     """The classic bosses' models, plus the Forever bosses' models noted in game when a player
     targeted them (tools/learned_models.json, from their saved settings)."""
     models = dict(models)
     if LEARNED.exists():
         for nid, display in json.loads(LEARNED.read_text(encoding="utf-8"))["models"].items():
             models.setdefault(nid, display)
+    # Bosses new in WoW Forever's raids, from Wowhead (tools/forever_creatures.json).
+    models = dict(models)
+    for nid, display in (extra or {}).items():
+        models.setdefault(nid, display)
     # Bosses with no creature number (the new raids'): noted per encounter, "enc:<encounterID>".
     by_encounter = {k[4:]: v for k, v in models.items() if str(k).startswith("enc:")}
     models = {k: v for k, v in models.items() if not str(k).startswith("enc:")}

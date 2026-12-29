@@ -5,7 +5,7 @@
 - The Barrow Deeps has its boss positions.
 - "Torment of the Sayaad" is now called by its bosses' names: Ravus and Darlissa.
 - Boss pins on the dungeon maps are a quarter smaller, so they cover less of the map.
-- Bosses new in the raids get their portrait once someone pulls them with the addon on (the game shows which model the boss uses when the fight starts).
+- 20 of the 22 raid bosses have their portrait, from Wowhead's WoW Forever database. For the others (Time-Lost Battalion, Priestess of the Eclipse), the addon notes the model when you fight them.
 
 ## 1.11.1
 

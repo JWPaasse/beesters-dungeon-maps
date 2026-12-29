@@ -1,0 +1,26 @@
+{
+ "_source": "Creature numbers and display IDs of the bosses new in WoW Forever's raids, looked up on Wowhead's WoW Forever database (wowhead.com/forever, the NPC pages' 3D viewer) on 29 December 2026. For an encounter with several bosses, the creature whose picture stands for it. tools/build_bosses.py uses these for bosses QuestieDB doesn't know.",
+ "creatures": {
+  "Chillhowl": {"id": 259867, "display": 141938},
+  "Well of Sorrow": {"id": 259866, "display": 144287},
+  "Amethrax": {"id": 259907, "display": 144670},
+  "Khalith the Dreadspinner": {"id": 259902, "display": 144154},
+  "Elder Tangleclaw": {"id": 259904, "display": 145087},
+  "Ravus and Darlissa": {"id": 259905, "display": 105317, "note": "Ravus; Darlissa is 259906, display 2834"},
+  "Del'lynar Songwood": {"id": 259911, "display": 142070},
+  "Sonya Darkhallow": {"id": 259912, "display": 142071},
+  "Umbrinoth": {"id": 259913, "display": 144614},
+  "Bandalar, Summit Guardian": {"id": 249790, "display": 136071},
+  "Old Gloomlurker": {"id": 250070, "display": 140148},
+  "Sylvestris and Stormwraith": {"id": 257638, "display": 140306, "note": "Sylvestris Dusksong; Stormwraith is 250071, display 140324"},
+  "The Restoration of Ala'ro": {"id": 250073, "display": 136173, "note": "Ala'ro"},
+  "Tracker Stillwind": {"id": 250074, "display": 136167},
+  "Ancient of Decay": {"id": 250076, "display": 137771},
+  "Gharalis the Abyssal": {"id": 250075, "display": 138177},
+  "Kathris the Haunted": {"id": 250077, "display": 136184, "note": "Wowhead names it Kathris"},
+  "Council of Thorns": {"id": 250082, "display": 136168, "note": "Elder Sendariel, the council member Wowhead marks as the boss; likely with Valdrus Blackthorne 250079, Basaltus 250080 and Vaelorian 250081"},
+  "Nythus the Dreambound": {"id": 250078, "display": 137726},
+  "The Wild King": {"id": 256466, "display": 139660}
+ },
+ "notFound": ["Time-Lost Battalion", "Priestess of the Eclipse"]
+}
