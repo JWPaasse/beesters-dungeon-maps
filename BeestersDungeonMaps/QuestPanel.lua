@@ -33,6 +33,7 @@ local F = { NAME = 1, LEVEL = 2, REQ = 3, FACTION = 4, TEXT = 5, START_NPC = 6, 
     KILLS = 18, REP = 20, EXCLUSIVE = 21 }
 
 local function IsDone(id)
+    if ns.showcase then return false end -- /bdm showcase, for screenshots
     return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(id) or false
 end
 
@@ -1834,6 +1835,11 @@ function ns:ShowDungeonQuests(key)
     SetTabText(strip.Dungeon, ns.Instances[key] and ns.Instances[key].name or key)
     strip.active = true
     SetTab("dungeon")
+end
+
+-- /bdm showcase switched: draw the open dungeon's quests again.
+function ns:RefreshQuestPanel()
+    if panel and panel:IsShown() and panel.key then ns:ShowDungeonQuests(panel.key) end
 end
 
 -- keepForMarker: "Show on map" moved to a zone map; the dungeon's quests stay, so you can

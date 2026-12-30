@@ -80,6 +80,13 @@ function ns:InitSlashCommands()
             ns:PrintModelNotes()
         elseif message == "mapdebug" then
             if ns.PrintMapDebug then ns:PrintMapDebug() end
+        elseif message == "showcase" then
+            -- For screenshots: the quest panel shows every quest as if you hadn't done it yet.
+            -- Not saved; a /reload turns it off.
+            ns.showcase = not ns.showcase
+            ns:Print(ns.showcase and "Showcase on: the quest panel shows every quest as not done yet. /bdm showcase or a /reload turns it off."
+                or "Showcase off: the quest panel shows your own quests again.")
+            if ns.RefreshQuestPanel then pcall(ns.RefreshQuestPanel, ns) end
         elseif message == "list" then
             ns:ToggleDungeonList(ns.MinimapButton)
         elseif message == "tracker reset" then
